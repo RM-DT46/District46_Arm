@@ -1,0 +1,710 @@
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s 			page 1
+
+
+   1              		.cpu cortex-m0plus
+   2              		.arch armv6s-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.file	"boardcomm.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.get_protocol_send_Board_data,"ax",%progbits
+  18              		.align	1
+  19              		.syntax unified
+  20              		.code	16
+  21              		.thumb_func
+  23              	get_protocol_send_Board_data:
+  24              	.LVL0:
+  25              	.LFB295:
+  26              		.file 1 "modules/board/boardcomm.c"
+   1:modules/board/boardcomm.c **** #include "boardcomm.h"
+   2:modules/board/boardcomm.c **** #include "stdio.h"
+   3:modules/board/boardcomm.c **** #include "bsp_usart.h"
+   4:modules/board/boardcomm.c **** #include <string.h>
+   5:modules/board/boardcomm.c **** static Board_Recv_s board_recv_data;
+   6:modules/board/boardcomm.c **** static Board_Send_s board_send_data;
+   7:modules/board/boardcomm.c **** static USARTInstance *board_usart_recv_instance;
+   8:modules/board/boardcomm.c **** static USARTInstance *board_usart_send_instance;
+   9:modules/board/boardcomm.c **** 
+  10:modules/board/boardcomm.c **** /*****SEND_DATA*****/
+  11:modules/board/boardcomm.c **** void BoardSendInit(UART_HandleTypeDef *_handle)
+  12:modules/board/boardcomm.c **** {
+  13:modules/board/boardcomm.c ****     USART_Init_Config_s conf;
+  14:modules/board/boardcomm.c ****     conf.recv_buff_size = Board_Send_Size;
+  15:modules/board/boardcomm.c ****     conf.usart_handle = _handle;
+  16:modules/board/boardcomm.c ****     board_usart_send_instance = USARTRegister(&conf);
+  17:modules/board/boardcomm.c **** }
+  18:modules/board/boardcomm.c **** 
+  19:modules/board/boardcomm.c **** void SetSendAngle(unsigned int angle)
+  20:modules/board/boardcomm.c **** {
+  21:modules/board/boardcomm.c ****     board_send_data.joint0_angle = (uint16_t)(angle*360.0/16384.0);
+  22:modules/board/boardcomm.c ****     board_send_data.joint1_angle = 1;
+  23:modules/board/boardcomm.c ****     board_send_data.joint2_angle = 1;
+  24:modules/board/boardcomm.c ****     board_send_data.joint3_angle = 1;
+  25:modules/board/boardcomm.c ****     board_send_data.joint4_angle = 1;
+  26:modules/board/boardcomm.c ****     board_send_data.joint5_angle = 1;
+  27:modules/board/boardcomm.c **** }
+  28:modules/board/boardcomm.c **** 
+  29:modules/board/boardcomm.c **** static void get_protocol_send_Board_data(
+  30:modules/board/boardcomm.c ****                             Board_Send_s *tx_data,          // 待发送的float数据
+  31:modules/board/boardcomm.c ****                             uint8_t *tx_buf         )     
+  32:modules/board/boardcomm.c **** {
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s 			page 2
+
+
+  27              		.loc 1 32 1 view -0
+  28              		.cfi_startproc
+  29              		@ args = 0, pretend = 0, frame = 0
+  30              		@ frame_needed = 0, uses_anonymous_args = 0
+  31              		.loc 1 32 1 is_stmt 0 view .LVU1
+  32 0000 70B5     		push	{r4, r5, r6, lr}
+  33              	.LCFI0:
+  34              		.cfi_def_cfa_offset 16
+  35              		.cfi_offset 4, -16
+  36              		.cfi_offset 5, -12
+  37              		.cfi_offset 6, -8
+  38              		.cfi_offset 14, -4
+  39 0002 0500     		movs	r5, r0
+  40 0004 0C00     		movs	r4, r1
+  33:modules/board/boardcomm.c ****     /*帧头部分*/
+  34:modules/board/boardcomm.c ****     tx_buf[0] = SEND_ID;
+  41              		.loc 1 34 5 is_stmt 1 view .LVU2
+  42              		.loc 1 34 15 is_stmt 0 view .LVU3
+  43 0006 A523     		movs	r3, #165
+  44 0008 0B70     		strb	r3, [r1]
+  35:modules/board/boardcomm.c ****     /*数据段*/
+  36:modules/board/boardcomm.c ****     memcpy( &tx_buf[1], &tx_data->joint0_angle,sizeof(uint16_t));
+  45              		.loc 1 36 5 is_stmt 1 view .LVU4
+  46              		.loc 1 36 13 is_stmt 0 view .LVU5
+  47 000a 481C     		adds	r0, r1, #1
+  48              	.LVL1:
+  49              		.loc 1 36 25 view .LVU6
+  50 000c 2900     		movs	r1, r5
+  51              	.LVL2:
+  52              		.loc 1 36 25 view .LVU7
+  53 000e 0B31     		adds	r1, r1, #11
+  54              		.loc 1 36 5 view .LVU8
+  55 0010 0222     		movs	r2, #2
+  56 0012 FFF7FEFF 		bl	memcpy
+  57              	.LVL3:
+  37:modules/board/boardcomm.c ****     memcpy( &tx_buf[3], &tx_data->joint1_angle,sizeof(uint16_t));
+  58              		.loc 1 37 5 is_stmt 1 view .LVU9
+  59              		.loc 1 37 13 is_stmt 0 view .LVU10
+  60 0016 E01C     		adds	r0, r4, #3
+  61              		.loc 1 37 25 view .LVU11
+  62 0018 2900     		movs	r1, r5
+  63 001a 0931     		adds	r1, r1, #9
+  64              		.loc 1 37 5 view .LVU12
+  65 001c 0222     		movs	r2, #2
+  66 001e FFF7FEFF 		bl	memcpy
+  67              	.LVL4:
+  38:modules/board/boardcomm.c ****     memcpy( &tx_buf[5], &tx_data->joint2_angle,sizeof(uint16_t));  
+  68              		.loc 1 38 5 is_stmt 1 view .LVU13
+  69              		.loc 1 38 13 is_stmt 0 view .LVU14
+  70 0022 601D     		adds	r0, r4, #5
+  71              		.loc 1 38 25 view .LVU15
+  72 0024 E91D     		adds	r1, r5, #7
+  73              		.loc 1 38 5 view .LVU16
+  74 0026 0222     		movs	r2, #2
+  75 0028 FFF7FEFF 		bl	memcpy
+  76              	.LVL5:
+  39:modules/board/boardcomm.c ****     memcpy( &tx_buf[7], &tx_data->joint3_angle,sizeof(uint16_t));
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s 			page 3
+
+
+  77              		.loc 1 39 5 is_stmt 1 view .LVU17
+  78              		.loc 1 39 13 is_stmt 0 view .LVU18
+  79 002c E01D     		adds	r0, r4, #7
+  80              		.loc 1 39 25 view .LVU19
+  81 002e 691D     		adds	r1, r5, #5
+  82              		.loc 1 39 5 view .LVU20
+  83 0030 0222     		movs	r2, #2
+  84 0032 FFF7FEFF 		bl	memcpy
+  85              	.LVL6:
+  40:modules/board/boardcomm.c ****     memcpy( &tx_buf[9], &tx_data->joint4_angle,sizeof(uint16_t));
+  86              		.loc 1 40 5 is_stmt 1 view .LVU21
+  87              		.loc 1 40 13 is_stmt 0 view .LVU22
+  88 0036 2000     		movs	r0, r4
+  89 0038 0930     		adds	r0, r0, #9
+  90              		.loc 1 40 25 view .LVU23
+  91 003a E91C     		adds	r1, r5, #3
+  92              		.loc 1 40 5 view .LVU24
+  93 003c 0222     		movs	r2, #2
+  94 003e FFF7FEFF 		bl	memcpy
+  95              	.LVL7:
+  41:modules/board/boardcomm.c ****     memcpy( &tx_buf[11], &tx_data->joint5_angle,sizeof(uint16_t));
+  96              		.loc 1 41 5 is_stmt 1 view .LVU25
+  97              		.loc 1 41 13 is_stmt 0 view .LVU26
+  98 0042 2000     		movs	r0, r4
+  99 0044 0B30     		adds	r0, r0, #11
+ 100              		.loc 1 41 26 view .LVU27
+ 101 0046 691C     		adds	r1, r5, #1
+ 102              		.loc 1 41 5 view .LVU28
+ 103 0048 0222     		movs	r2, #2
+ 104 004a FFF7FEFF 		bl	memcpy
+ 105              	.LVL8:
+  42:modules/board/boardcomm.c **** }
+ 106              		.loc 1 42 1 view .LVU29
+ 107              		@ sp needed
+ 108              	.LVL9:
+ 109              	.LVL10:
+ 110              		.loc 1 42 1 view .LVU30
+ 111 004e 70BD     		pop	{r4, r5, r6, pc}
+ 112              		.cfi_endproc
+ 113              	.LFE295:
+ 115              		.section	.text.get_protocol_info_board,"ax",%progbits
+ 116              		.align	1
+ 117              		.syntax unified
+ 118              		.code	16
+ 119              		.thumb_func
+ 121              	get_protocol_info_board:
+ 122              	.LVL11:
+ 123              	.LFB297:
+  43:modules/board/boardcomm.c **** 
+  44:modules/board/boardcomm.c **** /**
+  45:modules/board/boardcomm.c ****  * @brief 发送函数
+  46:modules/board/boardcomm.c ****  *
+  47:modules/board/boardcomm.c ****  */
+  48:modules/board/boardcomm.c **** void SendBoardData()
+  49:modules/board/boardcomm.c **** {
+  50:modules/board/boardcomm.c ****     // buff和txlen必须为static,才能保证在函数退出后不被释放,使得DMA正确完成
+  51:modules/board/boardcomm.c ****     // 析构后的陷阱需要特别注意!
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s 			page 4
+
+
+  52:modules/board/boardcomm.c ****     static uint8_t send_buff[Board_Send_Size];
+  53:modules/board/boardcomm.c ****     get_protocol_send_Board_data(&board_send_data,  send_buff);
+  54:modules/board/boardcomm.c ****     USARTSend(board_usart_send_instance,send_buff, Board_Send_Size, USART_TRANSFER_DMA);
+  55:modules/board/boardcomm.c ****     USARTSend(board_usart_recv_instance,send_buff, Board_Send_Size, USART_TRANSFER_DMA); 
+  56:modules/board/boardcomm.c ****  
+  57:modules/board/boardcomm.c **** }
+  58:modules/board/boardcomm.c **** 
+  59:modules/board/boardcomm.c **** /*****RECV_DATA*****/
+  60:modules/board/boardcomm.c **** 
+  61:modules/board/boardcomm.c **** static void get_protocol_info_board(uint8_t *rx_buf, 
+  62:modules/board/boardcomm.c ****                         Board_Recv_s *recv_data)
+  63:modules/board/boardcomm.c **** {
+ 124              		.loc 1 63 1 is_stmt 1 view -0
+ 125              		.cfi_startproc
+ 126              		@ args = 0, pretend = 0, frame = 0
+ 127              		@ frame_needed = 0, uses_anonymous_args = 0
+ 128              		.loc 1 63 1 is_stmt 0 view .LVU32
+ 129 0000 70B5     		push	{r4, r5, r6, lr}
+ 130              	.LCFI1:
+ 131              		.cfi_def_cfa_offset 16
+ 132              		.cfi_offset 4, -16
+ 133              		.cfi_offset 5, -12
+ 134              		.cfi_offset 6, -8
+ 135              		.cfi_offset 14, -4
+ 136 0002 0400     		movs	r4, r0
+ 137 0004 0D00     		movs	r5, r1
+  64:modules/board/boardcomm.c ****     if (protocol_header_Check(rx_buf)==1) 
+ 138              		.loc 1 64 5 is_stmt 1 view .LVU33
+ 139              		.loc 1 64 9 is_stmt 0 view .LVU34
+ 140 0006 FFF7FEFF 		bl	protocol_header_Check
+ 141              	.LVL12:
+ 142              		.loc 1 64 8 view .LVU35
+ 143 000a 0128     		cmp	r0, #1
+ 144 000c 00D0     		beq	.L4
+ 145              	.L2:
+  65:modules/board/boardcomm.c ****     {
+  66:modules/board/boardcomm.c ****         recv_data->header = rx_buf[0];
+  67:modules/board/boardcomm.c ****         memcpy(&recv_data->joint1_angle, &rx_buf[1], sizeof(float));
+  68:modules/board/boardcomm.c ****     }
+  69:modules/board/boardcomm.c **** }
+ 146              		.loc 1 69 1 view .LVU36
+ 147              		@ sp needed
+ 148              	.LVL13:
+ 149              	.LVL14:
+ 150              		.loc 1 69 1 view .LVU37
+ 151 000e 70BD     		pop	{r4, r5, r6, pc}
+ 152              	.LVL15:
+ 153              	.L4:
+  66:modules/board/boardcomm.c ****         memcpy(&recv_data->joint1_angle, &rx_buf[1], sizeof(float));
+ 154              		.loc 1 66 9 is_stmt 1 view .LVU38
+  66:modules/board/boardcomm.c ****         memcpy(&recv_data->joint1_angle, &rx_buf[1], sizeof(float));
+ 155              		.loc 1 66 35 is_stmt 0 view .LVU39
+ 156 0010 2378     		ldrb	r3, [r4]
+  66:modules/board/boardcomm.c ****         memcpy(&recv_data->joint1_angle, &rx_buf[1], sizeof(float));
+ 157              		.loc 1 66 27 view .LVU40
+ 158 0012 2B70     		strb	r3, [r5]
+  67:modules/board/boardcomm.c ****     }
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s 			page 5
+
+
+ 159              		.loc 1 67 9 is_stmt 1 view .LVU41
+  67:modules/board/boardcomm.c ****     }
+ 160              		.loc 1 67 16 is_stmt 0 view .LVU42
+ 161 0014 2800     		movs	r0, r5
+ 162 0016 1130     		adds	r0, r0, #17
+  67:modules/board/boardcomm.c ****     }
+ 163              		.loc 1 67 42 view .LVU43
+ 164 0018 611C     		adds	r1, r4, #1
+  67:modules/board/boardcomm.c ****     }
+ 165              		.loc 1 67 9 view .LVU44
+ 166 001a 0422     		movs	r2, #4
+ 167 001c FFF7FEFF 		bl	memcpy
+ 168              	.LVL16:
+ 169              		.loc 1 69 1 view .LVU45
+ 170 0020 F5E7     		b	.L2
+ 171              		.cfi_endproc
+ 172              	.LFE297:
+ 174              		.section	.text.DecodeBoardData,"ax",%progbits
+ 175              		.align	1
+ 176              		.syntax unified
+ 177              		.code	16
+ 178              		.thumb_func
+ 180              	DecodeBoardData:
+ 181              	.LFB298:
+  70:modules/board/boardcomm.c **** 
+  71:modules/board/boardcomm.c **** /**
+  72:modules/board/boardcomm.c ****  * @brief 接收解包回调函数,将在bsp_usart.c中被usart rx callback调用
+  73:modules/board/boardcomm.c ****  */
+  74:modules/board/boardcomm.c **** static void DecodeBoardData()
+  75:modules/board/boardcomm.c **** {
+ 182              		.loc 1 75 1 is_stmt 1 view -0
+ 183              		.cfi_startproc
+ 184              		@ args = 0, pretend = 0, frame = 0
+ 185              		@ frame_needed = 0, uses_anonymous_args = 0
+ 186 0000 10B5     		push	{r4, lr}
+ 187              	.LCFI2:
+ 188              		.cfi_def_cfa_offset 8
+ 189              		.cfi_offset 4, -8
+ 190              		.cfi_offset 14, -4
+  76:modules/board/boardcomm.c ****     get_protocol_info_board(board_usart_recv_instance->recv_buff, &board_recv_data);
+ 191              		.loc 1 76 5 view .LVU47
+ 192              		.loc 1 76 54 is_stmt 0 view .LVU48
+ 193 0002 034B     		ldr	r3, .L6
+ 194 0004 1868     		ldr	r0, [r3]
+ 195              		.loc 1 76 5 view .LVU49
+ 196 0006 0349     		ldr	r1, .L6+4
+ 197 0008 FFF7FEFF 		bl	get_protocol_info_board
+ 198              	.LVL17:
+  77:modules/board/boardcomm.c **** }
+ 199              		.loc 1 77 1 view .LVU50
+ 200              		@ sp needed
+ 201 000c 10BD     		pop	{r4, pc}
+ 202              	.L7:
+ 203 000e C046     		.align	2
+ 204              	.L6:
+ 205 0010 00000000 		.word	.LANCHOR0
+ 206 0014 00000000 		.word	.LANCHOR1
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s 			page 6
+
+
+ 207              		.cfi_endproc
+ 208              	.LFE298:
+ 210              		.section	.text.BoardSendInit,"ax",%progbits
+ 211              		.align	1
+ 212              		.global	BoardSendInit
+ 213              		.syntax unified
+ 214              		.code	16
+ 215              		.thumb_func
+ 217              	BoardSendInit:
+ 218              	.LVL18:
+ 219              	.LFB293:
+  12:modules/board/boardcomm.c ****     USART_Init_Config_s conf;
+ 220              		.loc 1 12 1 is_stmt 1 view -0
+ 221              		.cfi_startproc
+ 222              		@ args = 0, pretend = 0, frame = 16
+ 223              		@ frame_needed = 0, uses_anonymous_args = 0
+  12:modules/board/boardcomm.c ****     USART_Init_Config_s conf;
+ 224              		.loc 1 12 1 is_stmt 0 view .LVU52
+ 225 0000 00B5     		push	{lr}
+ 226              	.LCFI3:
+ 227              		.cfi_def_cfa_offset 4
+ 228              		.cfi_offset 14, -4
+ 229 0002 85B0     		sub	sp, sp, #20
+ 230              	.LCFI4:
+ 231              		.cfi_def_cfa_offset 24
+  13:modules/board/boardcomm.c ****     conf.recv_buff_size = Board_Send_Size;
+ 232              		.loc 1 13 5 is_stmt 1 view .LVU53
+  14:modules/board/boardcomm.c ****     conf.usart_handle = _handle;
+ 233              		.loc 1 14 5 view .LVU54
+  14:modules/board/boardcomm.c ****     conf.usart_handle = _handle;
+ 234              		.loc 1 14 25 is_stmt 0 view .LVU55
+ 235 0004 01AB     		add	r3, sp, #4
+ 236 0006 0E22     		movs	r2, #14
+ 237 0008 1A70     		strb	r2, [r3]
+  15:modules/board/boardcomm.c ****     board_usart_send_instance = USARTRegister(&conf);
+ 238              		.loc 1 15 5 is_stmt 1 view .LVU56
+  15:modules/board/boardcomm.c ****     board_usart_send_instance = USARTRegister(&conf);
+ 239              		.loc 1 15 23 is_stmt 0 view .LVU57
+ 240 000a 0290     		str	r0, [sp, #8]
+  16:modules/board/boardcomm.c **** }
+ 241              		.loc 1 16 5 is_stmt 1 view .LVU58
+  16:modules/board/boardcomm.c **** }
+ 242              		.loc 1 16 33 is_stmt 0 view .LVU59
+ 243 000c 1800     		movs	r0, r3
+ 244              	.LVL19:
+  16:modules/board/boardcomm.c **** }
+ 245              		.loc 1 16 33 view .LVU60
+ 246 000e FFF7FEFF 		bl	USARTRegister
+ 247              	.LVL20:
+  16:modules/board/boardcomm.c **** }
+ 248              		.loc 1 16 31 view .LVU61
+ 249 0012 024B     		ldr	r3, .L9
+ 250 0014 1860     		str	r0, [r3]
+  17:modules/board/boardcomm.c **** 
+ 251              		.loc 1 17 1 view .LVU62
+ 252 0016 05B0     		add	sp, sp, #20
+ 253              		@ sp needed
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s 			page 7
+
+
+ 254 0018 00BD     		pop	{pc}
+ 255              	.L10:
+ 256 001a C046     		.align	2
+ 257              	.L9:
+ 258 001c 00000000 		.word	.LANCHOR2
+ 259              		.cfi_endproc
+ 260              	.LFE293:
+ 262              		.global	__aeabi_ui2d
+ 263              		.global	__aeabi_dmul
+ 264              		.global	__aeabi_d2uiz
+ 265              		.section	.text.SetSendAngle,"ax",%progbits
+ 266              		.align	1
+ 267              		.global	SetSendAngle
+ 268              		.syntax unified
+ 269              		.code	16
+ 270              		.thumb_func
+ 272              	SetSendAngle:
+ 273              	.LVL21:
+ 274              	.LFB294:
+  20:modules/board/boardcomm.c ****     board_send_data.joint0_angle = (uint16_t)(angle*360.0/16384.0);
+ 275              		.loc 1 20 1 is_stmt 1 view -0
+ 276              		.cfi_startproc
+ 277              		@ args = 0, pretend = 0, frame = 0
+ 278              		@ frame_needed = 0, uses_anonymous_args = 0
+  20:modules/board/boardcomm.c ****     board_send_data.joint0_angle = (uint16_t)(angle*360.0/16384.0);
+ 279              		.loc 1 20 1 is_stmt 0 view .LVU64
+ 280 0000 10B5     		push	{r4, lr}
+ 281              	.LCFI5:
+ 282              		.cfi_def_cfa_offset 8
+ 283              		.cfi_offset 4, -8
+ 284              		.cfi_offset 14, -4
+  21:modules/board/boardcomm.c ****     board_send_data.joint1_angle = 1;
+ 285              		.loc 1 21 5 is_stmt 1 view .LVU65
+  21:modules/board/boardcomm.c ****     board_send_data.joint1_angle = 1;
+ 286              		.loc 1 21 52 is_stmt 0 view .LVU66
+ 287 0002 FFF7FEFF 		bl	__aeabi_ui2d
+ 288              	.LVL22:
+  21:modules/board/boardcomm.c ****     board_send_data.joint1_angle = 1;
+ 289              		.loc 1 21 52 view .LVU67
+ 290 0006 0022     		movs	r2, #0
+ 291 0008 124B     		ldr	r3, .L12
+ 292 000a FFF7FEFF 		bl	__aeabi_dmul
+ 293              	.LVL23:
+  21:modules/board/boardcomm.c ****     board_send_data.joint1_angle = 1;
+ 294              		.loc 1 21 58 view .LVU68
+ 295 000e 0022     		movs	r2, #0
+ 296 0010 114B     		ldr	r3, .L12+4
+ 297 0012 FFF7FEFF 		bl	__aeabi_dmul
+ 298              	.LVL24:
+  21:modules/board/boardcomm.c ****     board_send_data.joint1_angle = 1;
+ 299              		.loc 1 21 36 view .LVU69
+ 300 0016 FFF7FEFF 		bl	__aeabi_d2uiz
+ 301              	.LVL25:
+ 302 001a 82B2     		uxth	r2, r0
+  21:modules/board/boardcomm.c ****     board_send_data.joint1_angle = 1;
+ 303              		.loc 1 21 34 view .LVU70
+ 304 001c 0F4B     		ldr	r3, .L12+8
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s 			page 8
+
+
+ 305 001e FF21     		movs	r1, #255
+ 306 0020 0840     		ands	r0, r1
+ 307 0022 D872     		strb	r0, [r3, #11]
+ 308 0024 120A     		lsrs	r2, r2, #8
+ 309 0026 1A73     		strb	r2, [r3, #12]
+  22:modules/board/boardcomm.c ****     board_send_data.joint2_angle = 1;
+ 310              		.loc 1 22 5 is_stmt 1 view .LVU71
+  22:modules/board/boardcomm.c ****     board_send_data.joint2_angle = 1;
+ 311              		.loc 1 22 34 is_stmt 0 view .LVU72
+ 312 0028 FE39     		subs	r1, r1, #254
+ 313 002a 5972     		strb	r1, [r3, #9]
+ 314 002c 0021     		movs	r1, #0
+ 315 002e 9972     		strb	r1, [r3, #10]
+  23:modules/board/boardcomm.c ****     board_send_data.joint3_angle = 1;
+ 316              		.loc 1 23 5 is_stmt 1 view .LVU73
+  23:modules/board/boardcomm.c ****     board_send_data.joint3_angle = 1;
+ 317              		.loc 1 23 34 is_stmt 0 view .LVU74
+ 318 0030 0131     		adds	r1, r1, #1
+ 319 0032 D971     		strb	r1, [r3, #7]
+ 320 0034 0021     		movs	r1, #0
+ 321 0036 1972     		strb	r1, [r3, #8]
+  24:modules/board/boardcomm.c ****     board_send_data.joint4_angle = 1;
+ 322              		.loc 1 24 5 is_stmt 1 view .LVU75
+  24:modules/board/boardcomm.c ****     board_send_data.joint4_angle = 1;
+ 323              		.loc 1 24 34 is_stmt 0 view .LVU76
+ 324 0038 0131     		adds	r1, r1, #1
+ 325 003a 5971     		strb	r1, [r3, #5]
+ 326 003c 0021     		movs	r1, #0
+ 327 003e 9971     		strb	r1, [r3, #6]
+  25:modules/board/boardcomm.c ****     board_send_data.joint5_angle = 1;
+ 328              		.loc 1 25 5 is_stmt 1 view .LVU77
+  25:modules/board/boardcomm.c ****     board_send_data.joint5_angle = 1;
+ 329              		.loc 1 25 34 is_stmt 0 view .LVU78
+ 330 0040 0131     		adds	r1, r1, #1
+ 331 0042 D970     		strb	r1, [r3, #3]
+ 332 0044 0021     		movs	r1, #0
+ 333 0046 1971     		strb	r1, [r3, #4]
+  26:modules/board/boardcomm.c **** }
+ 334              		.loc 1 26 5 is_stmt 1 view .LVU79
+  26:modules/board/boardcomm.c **** }
+ 335              		.loc 1 26 34 is_stmt 0 view .LVU80
+ 336 0048 5A1C     		adds	r2, r3, #1
+ 337 004a 0131     		adds	r1, r1, #1
+ 338 004c 5970     		strb	r1, [r3, #1]
+ 339 004e 0023     		movs	r3, #0
+ 340 0050 5370     		strb	r3, [r2, #1]
+  27:modules/board/boardcomm.c **** 
+ 341              		.loc 1 27 1 view .LVU81
+ 342              		@ sp needed
+ 343 0052 10BD     		pop	{r4, pc}
+ 344              	.L13:
+ 345              		.align	2
+ 346              	.L12:
+ 347 0054 00807640 		.word	1081507840
+ 348 0058 0000103F 		.word	1058013184
+ 349 005c 00000000 		.word	.LANCHOR3
+ 350              		.cfi_endproc
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s 			page 9
+
+
+ 351              	.LFE294:
+ 353              		.section	.text.SendBoardData,"ax",%progbits
+ 354              		.align	1
+ 355              		.global	SendBoardData
+ 356              		.syntax unified
+ 357              		.code	16
+ 358              		.thumb_func
+ 360              	SendBoardData:
+ 361              	.LFB296:
+  49:modules/board/boardcomm.c ****     // buff和txlen必须为static,才能保证在函数退出后不被释放,使得DMA正确完成
+ 362              		.loc 1 49 1 is_stmt 1 view -0
+ 363              		.cfi_startproc
+ 364              		@ args = 0, pretend = 0, frame = 0
+ 365              		@ frame_needed = 0, uses_anonymous_args = 0
+ 366 0000 10B5     		push	{r4, lr}
+ 367              	.LCFI6:
+ 368              		.cfi_def_cfa_offset 8
+ 369              		.cfi_offset 4, -8
+ 370              		.cfi_offset 14, -4
+  52:modules/board/boardcomm.c ****     get_protocol_send_Board_data(&board_send_data,  send_buff);
+ 371              		.loc 1 52 5 view .LVU83
+  53:modules/board/boardcomm.c ****     USARTSend(board_usart_send_instance,send_buff, Board_Send_Size, USART_TRANSFER_DMA);
+ 372              		.loc 1 53 5 view .LVU84
+ 373 0002 0A4C     		ldr	r4, .L15
+ 374 0004 2100     		movs	r1, r4
+ 375 0006 0A48     		ldr	r0, .L15+4
+ 376 0008 FFF7FEFF 		bl	get_protocol_send_Board_data
+ 377              	.LVL26:
+  54:modules/board/boardcomm.c ****     USARTSend(board_usart_recv_instance,send_buff, Board_Send_Size, USART_TRANSFER_DMA); 
+ 378              		.loc 1 54 5 view .LVU85
+ 379 000c 094B     		ldr	r3, .L15+8
+ 380 000e 1868     		ldr	r0, [r3]
+ 381 0010 0323     		movs	r3, #3
+ 382 0012 0E22     		movs	r2, #14
+ 383 0014 2100     		movs	r1, r4
+ 384 0016 FFF7FEFF 		bl	USARTSend
+ 385              	.LVL27:
+  55:modules/board/boardcomm.c ****  
+ 386              		.loc 1 55 5 view .LVU86
+ 387 001a 074B     		ldr	r3, .L15+12
+ 388 001c 1868     		ldr	r0, [r3]
+ 389 001e 0323     		movs	r3, #3
+ 390 0020 0E22     		movs	r2, #14
+ 391 0022 2100     		movs	r1, r4
+ 392 0024 FFF7FEFF 		bl	USARTSend
+ 393              	.LVL28:
+  57:modules/board/boardcomm.c **** 
+ 394              		.loc 1 57 1 is_stmt 0 view .LVU87
+ 395              		@ sp needed
+ 396 0028 10BD     		pop	{r4, pc}
+ 397              	.L16:
+ 398 002a C046     		.align	2
+ 399              	.L15:
+ 400 002c 00000000 		.word	.LANCHOR4
+ 401 0030 00000000 		.word	.LANCHOR3
+ 402 0034 00000000 		.word	.LANCHOR2
+ 403 0038 00000000 		.word	.LANCHOR0
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s 			page 10
+
+
+ 404              		.cfi_endproc
+ 405              	.LFE296:
+ 407              		.section	.text.BoardRecvInit,"ax",%progbits
+ 408              		.align	1
+ 409              		.global	BoardRecvInit
+ 410              		.syntax unified
+ 411              		.code	16
+ 412              		.thumb_func
+ 414              	BoardRecvInit:
+ 415              	.LVL29:
+ 416              	.LFB299:
+  78:modules/board/boardcomm.c **** 
+  79:modules/board/boardcomm.c **** Board_Recv_s *BoardRecvInit(UART_HandleTypeDef *_handle)
+  80:modules/board/boardcomm.c **** {
+ 417              		.loc 1 80 1 is_stmt 1 view -0
+ 418              		.cfi_startproc
+ 419              		@ args = 0, pretend = 0, frame = 16
+ 420              		@ frame_needed = 0, uses_anonymous_args = 0
+ 421              		.loc 1 80 1 is_stmt 0 view .LVU89
+ 422 0000 00B5     		push	{lr}
+ 423              	.LCFI7:
+ 424              		.cfi_def_cfa_offset 4
+ 425              		.cfi_offset 14, -4
+ 426 0002 85B0     		sub	sp, sp, #20
+ 427              	.LCFI8:
+ 428              		.cfi_def_cfa_offset 24
+  81:modules/board/boardcomm.c ****     USART_Init_Config_s conf;
+ 429              		.loc 1 81 5 is_stmt 1 view .LVU90
+  82:modules/board/boardcomm.c ****     conf.module_callback = DecodeBoardData;
+ 430              		.loc 1 82 5 view .LVU91
+ 431              		.loc 1 82 26 is_stmt 0 view .LVU92
+ 432 0004 01AB     		add	r3, sp, #4
+ 433 0006 064A     		ldr	r2, .L18
+ 434 0008 0392     		str	r2, [sp, #12]
+  83:modules/board/boardcomm.c ****     conf.recv_buff_size = Board_Recv_Size;
+ 435              		.loc 1 83 5 is_stmt 1 view .LVU93
+ 436              		.loc 1 83 25 is_stmt 0 view .LVU94
+ 437 000a 2422     		movs	r2, #36
+ 438 000c 1A70     		strb	r2, [r3]
+  84:modules/board/boardcomm.c ****     conf.usart_handle = _handle;
+ 439              		.loc 1 84 5 is_stmt 1 view .LVU95
+ 440              		.loc 1 84 23 is_stmt 0 view .LVU96
+ 441 000e 0290     		str	r0, [sp, #8]
+  85:modules/board/boardcomm.c ****     board_usart_recv_instance = USARTRegister(&conf);
+ 442              		.loc 1 85 5 is_stmt 1 view .LVU97
+ 443              		.loc 1 85 33 is_stmt 0 view .LVU98
+ 444 0010 1800     		movs	r0, r3
+ 445              	.LVL30:
+ 446              		.loc 1 85 33 view .LVU99
+ 447 0012 FFF7FEFF 		bl	USARTRegister
+ 448              	.LVL31:
+ 449              		.loc 1 85 31 view .LVU100
+ 450 0016 034B     		ldr	r3, .L18+4
+ 451 0018 1860     		str	r0, [r3]
+  86:modules/board/boardcomm.c ****     return &board_recv_data;
+ 452              		.loc 1 86 5 is_stmt 1 view .LVU101
+  87:modules/board/boardcomm.c **** }
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s 			page 11
+
+
+ 453              		.loc 1 87 1 is_stmt 0 view .LVU102
+ 454 001a 0348     		ldr	r0, .L18+8
+ 455 001c 05B0     		add	sp, sp, #20
+ 456              		@ sp needed
+ 457 001e 00BD     		pop	{pc}
+ 458              	.L19:
+ 459              		.align	2
+ 460              	.L18:
+ 461 0020 00000000 		.word	DecodeBoardData
+ 462 0024 00000000 		.word	.LANCHOR0
+ 463 0028 00000000 		.word	.LANCHOR1
+ 464              		.cfi_endproc
+ 465              	.LFE299:
+ 467              		.section	.bss.board_recv_data,"aw",%nobits
+ 468              		.align	2
+ 469              		.set	.LANCHOR1,. + 0
+ 472              	board_recv_data:
+ 473 0000 00000000 		.space	21
+ 473      00000000 
+ 473      00000000 
+ 473      00000000 
+ 473      00000000 
+ 474              		.section	.bss.board_send_data,"aw",%nobits
+ 475              		.align	2
+ 476              		.set	.LANCHOR3,. + 0
+ 479              	board_send_data:
+ 480 0000 00000000 		.space	13
+ 480      00000000 
+ 480      00000000 
+ 480      00
+ 481              		.section	.bss.board_usart_recv_instance,"aw",%nobits
+ 482              		.align	2
+ 483              		.set	.LANCHOR0,. + 0
+ 486              	board_usart_recv_instance:
+ 487 0000 00000000 		.space	4
+ 488              		.section	.bss.board_usart_send_instance,"aw",%nobits
+ 489              		.align	2
+ 490              		.set	.LANCHOR2,. + 0
+ 493              	board_usart_send_instance:
+ 494 0000 00000000 		.space	4
+ 495              		.section	.bss.send_buff.0,"aw",%nobits
+ 496              		.align	2
+ 497              		.set	.LANCHOR4,. + 0
+ 500              	send_buff.0:
+ 501 0000 00000000 		.space	14
+ 501      00000000 
+ 501      00000000 
+ 501      0000
+ 502              		.text
+ 503              	.Letext0:
+ 504              		.file 2 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+ 505              		.file 3 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+ 506              		.file 4 "Drivers/CMSIS/Device/ST/STM32G0xx/Include/stm32g030xx.h"
+ 507              		.file 5 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_def.h"
+ 508              		.file 6 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_dma.h"
+ 509              		.file 7 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_uart.h"
+ 510              		.file 8 "bsp/usart/bsp_usart.h"
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s 			page 12
+
+
+ 511              		.file 9 "modules/board/boardcomm.h"
+ 512              		.file 10 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_ll_dma.h"
+ 513              		.file 11 "modules/board/board_protocol.h"
+ 514              		.file 12 "<built-in>"
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s 			page 13
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 boardcomm.c
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:18     .text.get_protocol_send_Board_data:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:23     .text.get_protocol_send_Board_data:00000000 get_protocol_send_Board_data
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:116    .text.get_protocol_info_board:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:121    .text.get_protocol_info_board:00000000 get_protocol_info_board
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:175    .text.DecodeBoardData:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:180    .text.DecodeBoardData:00000000 DecodeBoardData
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:205    .text.DecodeBoardData:00000010 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:211    .text.BoardSendInit:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:217    .text.BoardSendInit:00000000 BoardSendInit
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:258    .text.BoardSendInit:0000001c $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:266    .text.SetSendAngle:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:272    .text.SetSendAngle:00000000 SetSendAngle
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:347    .text.SetSendAngle:00000054 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:354    .text.SendBoardData:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:360    .text.SendBoardData:00000000 SendBoardData
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:400    .text.SendBoardData:0000002c $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:408    .text.BoardRecvInit:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:414    .text.BoardRecvInit:00000000 BoardRecvInit
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:461    .text.BoardRecvInit:00000020 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:468    .bss.board_recv_data:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:472    .bss.board_recv_data:00000000 board_recv_data
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:475    .bss.board_send_data:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:479    .bss.board_send_data:00000000 board_send_data
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:482    .bss.board_usart_recv_instance:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:486    .bss.board_usart_recv_instance:00000000 board_usart_recv_instance
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:489    .bss.board_usart_send_instance:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:493    .bss.board_usart_send_instance:00000000 board_usart_send_instance
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:496    .bss.send_buff.0:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccKGcaKt.s:500    .bss.send_buff.0:00000000 send_buff.0
+
+UNDEFINED SYMBOLS
+memcpy
+protocol_header_Check
+USARTRegister
+__aeabi_ui2d
+__aeabi_dmul
+__aeabi_d2uiz
+USARTSend

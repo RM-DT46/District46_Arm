@@ -1,0 +1,41 @@
+
+
+Breakpoint=C:/Users/Administrator/Desktop/HZU_ENGINE/Engine/modules/arm_solution/arm_solution.c:40, State=BP_STATE_ON
+Breakpoint=C:/Users/Administrator/Desktop/HZU_ENGINE/Engine/modules/arm_solution/arm_solution.c:44, State=BP_STATE_ON
+Breakpoint=C:/Users/Administrator/Desktop/HZU_ENGINE/Engine/modules/arm_solution/arm_solution.c:71, State=BP_STATE_ON
+Breakpoint=C:/Users/Administrator/Desktop/HZU_ENGINE/Engine/modules/arm_solution/arm_solution.c:175, State=BP_STATE_ON
+GraphedExpression="(arm_cmd_send).pitchb_8009_angle", Color=#a00909
+OpenDocument="stm32h7xx_it.c", FilePath="C:/Users/Administrator/Desktop/HZU_ENGINE/Engine/Core/Src/stm32h7xx_it.c", Line=105
+OpenDocument="arm_solution.c", FilePath="C:/Users/Administrator/Desktop/HZU_ENGINE/Engine/modules/arm_solution/arm_solution.c", Line=23
+OpenDocument="robot_cmd.c", FilePath="C:/Users/Administrator/Desktop/HZU_ENGINE/Engine/application/cmd/robot_cmd.c", Line=970
+OpenDocument="arm.c", FilePath="C:/Users/Administrator/Desktop/HZU_ENGINE/Engine/application/arm/arm.c", Line=335
+OpenDocument="robot.c", FilePath="C:/Users/Administrator/Desktop/HZU_ENGINE/Engine/application/robot.c", Line=0
+OpenDocument="main.c", FilePath="C:/Users/Administrator/Desktop/HZU_ENGINE/Engine/Core/Src/main.c", Line=67
+OpenDocument="dmmotor.c", FilePath="C:/Users/Administrator/Desktop/HZU_ENGINE/Engine/modules/motor/DMmotor/dmmotor.c", Line=179
+OpenDocument="startup_stm32h723xx.s", FilePath="C:/Users/Administrator/Desktop/HZU_ENGINE/Engine/startup_stm32h723xx.s", Line=52
+OpenDocument="matrix.c", FilePath="C:/Users/Administrator/Desktop/HZU_ENGINE/Engine/modules/arm_solution/matrix/matrix.c", Line=6
+OpenDocument="tasks.c", FilePath="C:/Users/Administrator/Desktop/HZU_ENGINE/Engine/Middlewares/Third_Party/FreeRTOS/Source/tasks.c", Line=3392
+OpenToolbar="Debug", Floating=0, x=0, y=0
+OpenWindow="Registers 1", DockArea=RIGHT, x=0, y=1, w=683, h=249, TabPos=1, TopOfStack=0, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, FilteredItems=[], RefreshRate=1
+OpenWindow="Disassembly", DockArea=RIGHT, x=0, y=0, w=683, h=247, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Watched Data 1", DockArea=LEFT, x=0, y=1, w=689, h=283, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Memory Usage", DockArea=LEFT, x=0, y=0, w=689, h=227, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Data Sampling", DockArea=RIGHT, x=0, y=1, w=683, h=249, TabPos=0, TopOfStack=1, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, VisibleTab=0, UniformSampleSpacing=0
+OpenWindow="Timeline", DockArea=BOTTOM, x=1, y=0, w=1419, h=435, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=1, DataPaneShown=1, PowerPaneShown=0, CodePaneShown=0, PinCursor="Cursor Movable", TimePerDiv="1 s / Div", TimeStampFormat="Time", DataGraphDrawAsPoints=0, DataGraphLegendShown=1, DataGraphUniformSampleSpacing=0, DataGraphLegendPosition="1099;0", PowerGraphDrawAsPoints=0, PowerGraphLegendShown=0, PowerGraphAvgFilterTime=Off, PowerGraphAvgFilterLen=Off, PowerGraphUniformSampleSpacing=0, PowerGraphLegendPosition="1249;-2", CodeGraphLegendShown=0, CodeGraphLegendPosition="1255;5"
+OpenWindow="Console", DockArea=BOTTOM, x=0, y=0, w=500, h=435, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+TableHeader="Registers 1", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Description"], ColWidths=[100;105;461]
+TableHeader="Power Sampling", SortCol="Index", SortOrder="ASCENDING", VisibleCols=["Index";"Time";"Ch 0"], ColWidths=[100;100;100]
+TableHeader="Task List", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Run Count";"Priority";"Status";"Timeout";"Stack Info (Free / Size)";"ID";"Mutex Count";"Notified Value";"Notify State"], ColWidths=[110;110;110;110;110;110;110;110;110;110]
+TableHeader="Watched Data 1", SortCol="Expression", SortOrder="ASCENDING", VisibleCols=["Expression";"Value";"Location";"Refresh"], ColWidths=[309;203;100;100]
+TableHeader="RegisterSelectionDialog", SortCol="None", SortOrder="ASCENDING", VisibleCols=[], ColWidths=[]
+TableHeader="Data Sampling Table", SortCol="Index", SortOrder="ASCENDING", VisibleCols=["Index";"Time";" (arm_cmd_send).pitchb_8009_angle"], ColWidths=[100;100;100]
+TableHeader="Data Sampling Setup", SortCol="Type", SortOrder="ASCENDING", VisibleCols=["Expression";"Type";"Value";"Min";"Max";"Average";"# Changes";"Min. Change";"Max. Change"], ColWidths=[201;100;100;100;100;100;100;100;100]
+TableHeader="TargetExceptionDialog", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Address";"Description"], ColWidths=[26;26;26;26]
+WatchedExpression="chassis_cmd_send", RefreshRate=5, Window=Watched Data 1
+WatchedExpression="arm_feedback_data", RefreshRate=5, Window=Watched Data 1
+WatchedExpression="joint1->measure.angle_single_round", RefreshRate=5, Window=Watched Data 1
+WatchedExpression="arm_feedback_data.yaw_motor_single_round_angle ", RefreshRate=5, Window=Watched Data 1
+WatchedExpression="chassis_cmd_send", RefreshRate=5, Window=Watched Data 1
+WatchedExpression="pitchb_8009", RefreshRate=5, Window=Watched Data 1
+WatchedExpression="motor_send_mailbox", Window=Watched Data 1
+WatchedExpression="arm_cmd_send", RefreshRate=5, Window=Watched Data 1

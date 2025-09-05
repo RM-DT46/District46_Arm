@@ -1,0 +1,275 @@
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccl6Xibc.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"seasky_protocol.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.section	.text.Get_CRC8_Check,"ax",%progbits
+  20              		.align	1
+  21              		.global	Get_CRC8_Check
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	Get_CRC8_Check:
+  27              	.LVL0:
+  28              	.LFB238:
+  29              		.file 1 "modules/comm/seasky_protocol.c"
+   1:modules/comm/seasky_protocol.c **** #include "seasky_protocol.h"
+   2:modules/comm/seasky_protocol.c **** #include "crc8.h"
+   3:modules/comm/seasky_protocol.c **** #include "crc16.h"
+   4:modules/comm/seasky_protocol.c **** #include "memory.h"
+   5:modules/comm/seasky_protocol.c **** 
+   6:modules/comm/seasky_protocol.c **** 
+   7:modules/comm/seasky_protocol.c **** /*获取CRC8校验码*/
+   8:modules/comm/seasky_protocol.c **** uint8_t Get_CRC8_Check(uint8_t *pchMessage,uint16_t dwLength)
+   9:modules/comm/seasky_protocol.c **** {
+  30              		.loc 1 9 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		.loc 1 9 1 is_stmt 0 view .LVU1
+  35 0000 08B5     		push	{r3, lr}
+  36              	.LCFI0:
+  37              		.cfi_def_cfa_offset 8
+  38              		.cfi_offset 3, -8
+  39              		.cfi_offset 14, -4
+  10:modules/comm/seasky_protocol.c ****     return crc_8(pchMessage,dwLength);
+  40              		.loc 1 10 5 is_stmt 1 view .LVU2
+  41              		.loc 1 10 12 is_stmt 0 view .LVU3
+  42 0002 FFF7FEFF 		bl	crc_8
+  43              	.LVL1:
+  11:modules/comm/seasky_protocol.c **** }
+  44              		.loc 1 11 1 view .LVU4
+  45 0006 08BD     		pop	{r3, pc}
+  46              		.cfi_endproc
+  47              	.LFE238:
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccl6Xibc.s 			page 2
+
+
+  49              		.section	.text.Get_CRC16_Check,"ax",%progbits
+  50              		.align	1
+  51              		.global	Get_CRC16_Check
+  52              		.syntax unified
+  53              		.thumb
+  54              		.thumb_func
+  56              	Get_CRC16_Check:
+  57              	.LVL2:
+  58              	.LFB240:
+  12:modules/comm/seasky_protocol.c **** /*检验CRC8数据段*/
+  13:modules/comm/seasky_protocol.c **** static uint8_t CRC8_Check_Sum(uint8_t *pchMessage, uint16_t dwLength)
+  14:modules/comm/seasky_protocol.c **** {
+  15:modules/comm/seasky_protocol.c ****     uint8_t ucExpected = 0;
+  16:modules/comm/seasky_protocol.c ****     if ((pchMessage == 0) || (dwLength <= 2))
+  17:modules/comm/seasky_protocol.c ****         return 0;
+  18:modules/comm/seasky_protocol.c ****     ucExpected = crc_8(pchMessage, dwLength - 1);
+  19:modules/comm/seasky_protocol.c ****     return (ucExpected == pchMessage[dwLength - 1]);
+  20:modules/comm/seasky_protocol.c **** }
+  21:modules/comm/seasky_protocol.c **** 
+  22:modules/comm/seasky_protocol.c **** /*获取CRC16校验码*/
+  23:modules/comm/seasky_protocol.c **** uint16_t Get_CRC16_Check(uint8_t *pchMessage,uint32_t dwLength)
+  24:modules/comm/seasky_protocol.c **** {
+  59              		.loc 1 24 1 is_stmt 1 view -0
+  60              		.cfi_startproc
+  61              		@ args = 0, pretend = 0, frame = 0
+  62              		@ frame_needed = 0, uses_anonymous_args = 0
+  63              		.loc 1 24 1 is_stmt 0 view .LVU6
+  64 0000 08B5     		push	{r3, lr}
+  65              	.LCFI1:
+  66              		.cfi_def_cfa_offset 8
+  67              		.cfi_offset 3, -8
+  68              		.cfi_offset 14, -4
+  25:modules/comm/seasky_protocol.c ****     return crc_16(pchMessage,dwLength);
+  69              		.loc 1 25 5 is_stmt 1 view .LVU7
+  70              		.loc 1 25 12 is_stmt 0 view .LVU8
+  71 0002 89B2     		uxth	r1, r1
+  72              	.LVL3:
+  73              		.loc 1 25 12 view .LVU9
+  74 0004 FFF7FEFF 		bl	crc_16
+  75              	.LVL4:
+  26:modules/comm/seasky_protocol.c **** }
+  76              		.loc 1 26 1 view .LVU10
+  77 0008 08BD     		pop	{r3, pc}
+  78              		.cfi_endproc
+  79              	.LFE240:
+  81              		.section	.text.CRC16_Check_Sum,"ax",%progbits
+  82              		.align	1
+  83              		.global	CRC16_Check_Sum
+  84              		.syntax unified
+  85              		.thumb
+  86              		.thumb_func
+  88              	CRC16_Check_Sum:
+  89              	.LVL5:
+  90              	.LFB241:
+  27:modules/comm/seasky_protocol.c **** 
+  28:modules/comm/seasky_protocol.c **** /*检验CRC16数据段并添加CRC16到数据的结尾*/
+  29:modules/comm/seasky_protocol.c **** uint32_t CRC16_Check_Sum(uint8_t *pchMessage, uint32_t dwLength)
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccl6Xibc.s 			page 3
+
+
+  30:modules/comm/seasky_protocol.c **** {
+  91              		.loc 1 30 1 is_stmt 1 view -0
+  92              		.cfi_startproc
+  93              		@ args = 0, pretend = 0, frame = 0
+  94              		@ frame_needed = 0, uses_anonymous_args = 0
+  31:modules/comm/seasky_protocol.c ****     uint16_t wExpected = 0;
+  95              		.loc 1 31 5 view .LVU12
+  32:modules/comm/seasky_protocol.c ****     if ((pchMessage == 0) || (dwLength <= 2))
+  96              		.loc 1 32 5 view .LVU13
+  97              		.loc 1 32 8 is_stmt 0 view .LVU14
+  98 0000 48B1     		cbz	r0, .L7
+  30:modules/comm/seasky_protocol.c ****     uint16_t wExpected = 0;
+  99              		.loc 1 30 1 discriminator 1 view .LVU15
+ 100 0002 08B5     		push	{r3, lr}
+ 101              	.LCFI2:
+ 102              		.cfi_def_cfa_offset 8
+ 103              		.cfi_offset 3, -8
+ 104              		.cfi_offset 14, -4
+ 105              		.loc 1 32 27 discriminator 1 view .LVU16
+ 106 0004 0229     		cmp	r1, #2
+ 107 0006 01D8     		bhi	.L13
+  33:modules/comm/seasky_protocol.c ****     {
+  34:modules/comm/seasky_protocol.c ****         return 0;
+ 108              		.loc 1 34 16 view .LVU17
+ 109 0008 0020     		movs	r0, #0
+ 110              	.LVL6:
+ 111              	.L5:
+  35:modules/comm/seasky_protocol.c ****     }
+  36:modules/comm/seasky_protocol.c ****     wExpected = crc_16(pchMessage, dwLength - 2);
+  37:modules/comm/seasky_protocol.c ****     return wExpected;
+  38:modules/comm/seasky_protocol.c **** }
+ 112              		.loc 1 38 1 view .LVU18
+ 113 000a 08BD     		pop	{r3, pc}
+ 114              	.LVL7:
+ 115              	.L13:
+  36:modules/comm/seasky_protocol.c ****     return wExpected;
+ 116              		.loc 1 36 5 is_stmt 1 view .LVU19
+  36:modules/comm/seasky_protocol.c ****     return wExpected;
+ 117              		.loc 1 36 17 is_stmt 0 view .LVU20
+ 118 000c 0239     		subs	r1, r1, #2
+ 119              	.LVL8:
+  36:modules/comm/seasky_protocol.c ****     return wExpected;
+ 120              		.loc 1 36 17 view .LVU21
+ 121 000e 89B2     		uxth	r1, r1
+ 122              	.LVL9:
+  36:modules/comm/seasky_protocol.c ****     return wExpected;
+ 123              		.loc 1 36 17 view .LVU22
+ 124 0010 FFF7FEFF 		bl	crc_16
+ 125              	.LVL10:
+  37:modules/comm/seasky_protocol.c **** }
+ 126              		.loc 1 37 5 is_stmt 1 view .LVU23
+  37:modules/comm/seasky_protocol.c **** }
+ 127              		.loc 1 37 12 is_stmt 0 view .LVU24
+ 128 0014 F9E7     		b	.L5
+ 129              	.LVL11:
+ 130              	.L7:
+ 131              	.LCFI3:
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccl6Xibc.s 			page 4
+
+
+ 132              		.cfi_def_cfa_offset 0
+ 133              		.cfi_restore 3
+ 134              		.cfi_restore 14
+  34:modules/comm/seasky_protocol.c ****     }
+ 135              		.loc 1 34 16 view .LVU25
+ 136 0016 0020     		movs	r0, #0
+ 137              	.LVL12:
+ 138              		.loc 1 38 1 view .LVU26
+ 139 0018 7047     		bx	lr
+ 140              		.cfi_endproc
+ 141              	.LFE241:
+ 143              		.section	.text.protocol_header_Check,"ax",%progbits
+ 144              		.align	1
+ 145              		.global	protocol_header_Check
+ 146              		.syntax unified
+ 147              		.thumb
+ 148              		.thumb_func
+ 150              	protocol_header_Check:
+ 151              	.LVL13:
+ 152              	.LFB242:
+  39:modules/comm/seasky_protocol.c **** 
+  40:modules/comm/seasky_protocol.c **** /*检验数据帧头*/
+  41:modules/comm/seasky_protocol.c **** uint8_t protocol_header_Check(protocol_rm_struct *pro, uint8_t *rx_buf)
+  42:modules/comm/seasky_protocol.c **** {
+ 153              		.loc 1 42 1 is_stmt 1 view -0
+ 154              		.cfi_startproc
+ 155              		@ args = 0, pretend = 0, frame = 0
+ 156              		@ frame_needed = 0, uses_anonymous_args = 0
+ 157              		@ link register save eliminated.
+  43:modules/comm/seasky_protocol.c ****     if (rx_buf[0] == PROTOCOL_CMD_ID)
+ 158              		.loc 1 43 5 view .LVU28
+ 159              		.loc 1 43 15 is_stmt 0 view .LVU29
+ 160 0000 0B78     		ldrb	r3, [r1]	@ zero_extendqisi2
+ 161              		.loc 1 43 8 view .LVU30
+ 162 0002 A52B     		cmp	r3, #165
+ 163 0004 01D0     		beq	.L17
+  44:modules/comm/seasky_protocol.c ****     {
+  45:modules/comm/seasky_protocol.c ****         pro->header.sof = rx_buf[0]; 
+  46:modules/comm/seasky_protocol.c ****         return 1;
+  47:modules/comm/seasky_protocol.c ****     }
+  48:modules/comm/seasky_protocol.c ****     return 0;
+ 164              		.loc 1 48 12 view .LVU31
+ 165 0006 0020     		movs	r0, #0
+ 166              	.LVL14:
+  49:modules/comm/seasky_protocol.c **** }
+ 167              		.loc 1 49 1 view .LVU32
+ 168 0008 7047     		bx	lr
+ 169              	.LVL15:
+ 170              	.L17:
+  45:modules/comm/seasky_protocol.c ****         return 1;
+ 171              		.loc 1 45 9 is_stmt 1 view .LVU33
+  45:modules/comm/seasky_protocol.c ****         return 1;
+ 172              		.loc 1 45 25 is_stmt 0 view .LVU34
+ 173 000a 0370     		strb	r3, [r0]
+  46:modules/comm/seasky_protocol.c ****     }
+ 174              		.loc 1 46 9 is_stmt 1 view .LVU35
+  46:modules/comm/seasky_protocol.c ****     }
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccl6Xibc.s 			page 5
+
+
+ 175              		.loc 1 46 16 is_stmt 0 view .LVU36
+ 176 000c 0120     		movs	r0, #1
+ 177              	.LVL16:
+  46:modules/comm/seasky_protocol.c ****     }
+ 178              		.loc 1 46 16 view .LVU37
+ 179 000e 7047     		bx	lr
+ 180              		.cfi_endproc
+ 181              	.LFE242:
+ 183              		.text
+ 184              	.Letext0:
+ 185              		.file 2 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+ 186              		.file 3 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+ 187              		.file 4 "modules/comm/seasky_protocol.h"
+ 188              		.file 5 "modules/algorithm/crc16.h"
+ 189              		.file 6 "modules/algorithm/crc8.h"
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccl6Xibc.s 			page 6
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 seasky_protocol.c
+C:\Users\ADMINI~1\AppData\Local\Temp\ccl6Xibc.s:20     .text.Get_CRC8_Check:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccl6Xibc.s:26     .text.Get_CRC8_Check:00000000 Get_CRC8_Check
+C:\Users\ADMINI~1\AppData\Local\Temp\ccl6Xibc.s:50     .text.Get_CRC16_Check:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccl6Xibc.s:56     .text.Get_CRC16_Check:00000000 Get_CRC16_Check
+C:\Users\ADMINI~1\AppData\Local\Temp\ccl6Xibc.s:82     .text.CRC16_Check_Sum:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccl6Xibc.s:88     .text.CRC16_Check_Sum:00000000 CRC16_Check_Sum
+C:\Users\ADMINI~1\AppData\Local\Temp\ccl6Xibc.s:144    .text.protocol_header_Check:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccl6Xibc.s:150    .text.protocol_header_Check:00000000 protocol_header_Check
+
+UNDEFINED SYMBOLS
+crc_8
+crc_16

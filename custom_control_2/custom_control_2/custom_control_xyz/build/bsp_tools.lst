@@ -1,0 +1,347 @@
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"bsp_tools.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.section	.text.CallbackTaskBase,"ax",%progbits
+  20              		.align	1
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  25              	CallbackTaskBase:
+  26              	.LVL0:
+  27              	.LFB8:
+  28              		.file 1 "bsp/bsp_tools.c"
+   1:bsp/bsp_tools.c **** #include <stdarg.h>
+   2:bsp/bsp_tools.c **** 
+   3:bsp/bsp_tools.c **** #include "cmsis_os.h"
+   4:bsp/bsp_tools.c **** #include "bsp_log.h"
+   5:bsp/bsp_tools.c **** #include "bsp_tools.h"
+   6:bsp/bsp_tools.c **** 
+   7:bsp/bsp_tools.c **** #define MX_SIG_LIST_SIZE 32 // 不可修改,最大信号量数量
+   8:bsp/bsp_tools.c **** 
+   9:bsp/bsp_tools.c **** typedef struct
+  10:bsp/bsp_tools.c **** {
+  11:bsp/bsp_tools.c ****     void *callback;
+  12:bsp/bsp_tools.c ****     uint32_t sig;
+  13:bsp/bsp_tools.c ****     void *ins;
+  14:bsp/bsp_tools.c **** } CallbackTask_t;
+  15:bsp/bsp_tools.c **** 
+  16:bsp/bsp_tools.c **** // 递增记录全局信号量的数组,最大32个信号量
+  17:bsp/bsp_tools.c **** static uint8_t sig_idx = 0;
+  18:bsp/bsp_tools.c **** static uint32_t tmp_sig = 1; // tmp_sing << sig_idx从而生成对应信号量
+  19:bsp/bsp_tools.c **** 
+  20:bsp/bsp_tools.c **** static osThreadId cbkid_list[MX_SIG_LIST_SIZE];
+  21:bsp/bsp_tools.c **** static CallbackTask_t cbkinfo_list[MX_SIG_LIST_SIZE];
+  22:bsp/bsp_tools.c **** 
+  23:bsp/bsp_tools.c **** // 死循环任务,执行cbk函数指针,每次执行完毕后等待sig信号
+  24:bsp/bsp_tools.c **** __attribute__((noreturn)) static void CallbackTaskBase(void const *cbk)
+  25:bsp/bsp_tools.c **** {
+  29              		.loc 1 25 1 view -0
+  30              		.cfi_startproc
+  31              		@ Volatile: function does not return.
+  32              		@ args = 0, pretend = 0, frame = 16
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s 			page 2
+
+
+  34              		.loc 1 25 1 is_stmt 0 view .LVU1
+  35 0000 00B5     		push	{lr}
+  36              	.LCFI0:
+  37              		.cfi_def_cfa_offset 4
+  38              		.cfi_offset 14, -4
+  39 0002 85B0     		sub	sp, sp, #20
+  40              	.LCFI1:
+  41              		.cfi_def_cfa_offset 24
+  26:bsp/bsp_tools.c ****     void (*cbk_func)(void const *) = (void (*)(void const *))((CallbackTask_t const *)cbk)->callbac
+  42              		.loc 1 26 5 is_stmt 1 view .LVU2
+  43              		.loc 1 26 91 is_stmt 0 view .LVU3
+  44 0004 0668     		ldr	r6, [r0]
+  45              	.LVL1:
+  27:bsp/bsp_tools.c ****     void const *ins = ((CallbackTask_t const *)cbk)->ins;
+  46              		.loc 1 27 5 is_stmt 1 view .LVU4
+  47              		.loc 1 27 17 is_stmt 0 view .LVU5
+  48 0006 8568     		ldr	r5, [r0, #8]
+  49              	.LVL2:
+  28:bsp/bsp_tools.c ****     uint32_t sig = ((CallbackTask_t const *)cbk)->sig;
+  50              		.loc 1 28 5 is_stmt 1 view .LVU6
+  51              		.loc 1 28 14 is_stmt 0 view .LVU7
+  52 0008 4468     		ldr	r4, [r0, #4]
+  53              	.LVL3:
+  54              	.L2:
+  29:bsp/bsp_tools.c **** 
+  30:bsp/bsp_tools.c ****     for (;;)
+  55              		.loc 1 30 5 is_stmt 1 discriminator 1 view .LVU8
+  31:bsp/bsp_tools.c ****     {
+  32:bsp/bsp_tools.c ****         cbk_func(ins);
+  56              		.loc 1 32 9 discriminator 1 view .LVU9
+  57 000a 2846     		mov	r0, r5
+  58 000c B047     		blx	r6
+  59              	.LVL4:
+  33:bsp/bsp_tools.c ****         osSignalWait(sig, osWaitForever);
+  60              		.loc 1 33 9 discriminator 1 view .LVU10
+  61 000e 4FF0FF32 		mov	r2, #-1
+  62 0012 2146     		mov	r1, r4
+  63 0014 6846     		mov	r0, sp
+  64 0016 FFF7FEFF 		bl	osSignalWait
+  65              	.LVL5:
+  30:bsp/bsp_tools.c ****     {
+  66              		.loc 1 30 11 discriminator 1 view .LVU11
+  67 001a F6E7     		b	.L2
+  68              		.cfi_endproc
+  69              	.LFE8:
+  71              		.section	.rodata.CreateCallbackTask.str1.4,"aMS",%progbits,1
+  72              		.align	2
+  73              	.LC0:
+  74 0000 453A00   		.ascii	"E:\000"
+  75 0003 00       		.align	2
+  76              	.LC1:
+  77 0004 1B5B313B 		.ascii	"\033[1;31m\000"
+  77      33316D00 
+  78              		.align	2
+  79              	.LC2:
+  80 000c 20202573 		.ascii	"  %s%s[rtos:cbk_register] CreateCallbackTask: sig_i"
+  80      25735B72 
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s 			page 3
+
+
+  80      746F733A 
+  80      63626B5F 
+  80      72656769 
+  81 003f 6478203E 		.ascii	"dx >= MX_SIG_LIST_SIZE\015\012%s\000"
+  81      3D204D58 
+  81      5F534947 
+  81      5F4C4953 
+  81      545F5349 
+  82 005a 0000     		.align	2
+  83              	.LC3:
+  84 005c 1B5B306D 		.ascii	"\033[0m\000"
+  84      00
+  85              		.section	.text.CreateCallbackTask,"ax",%progbits
+  86              		.align	1
+  87              		.global	CreateCallbackTask
+  88              		.syntax unified
+  89              		.thumb
+  90              		.thumb_func
+  92              	CreateCallbackTask:
+  93              	.LVL6:
+  94              	.LFB9:
+  34:bsp/bsp_tools.c ****     }
+  35:bsp/bsp_tools.c **** }
+  36:bsp/bsp_tools.c **** 
+  37:bsp/bsp_tools.c **** uint32_t CreateCallbackTask(char *name, void *cbk, void *ins, osPriority priority)
+  38:bsp/bsp_tools.c **** {
+  95              		.loc 1 38 1 view -0
+  96              		.cfi_startproc
+  97              		@ args = 0, pretend = 0, frame = 32
+  98              		@ frame_needed = 0, uses_anonymous_args = 0
+  99              		.loc 1 38 1 is_stmt 0 view .LVU13
+ 100 0000 30B5     		push	{r4, r5, lr}
+ 101              	.LCFI2:
+ 102              		.cfi_def_cfa_offset 12
+ 103              		.cfi_offset 4, -12
+ 104              		.cfi_offset 5, -8
+ 105              		.cfi_offset 14, -4
+ 106 0002 8BB0     		sub	sp, sp, #44
+ 107              	.LCFI3:
+ 108              		.cfi_def_cfa_offset 56
+  39:bsp/bsp_tools.c ****     if (sig_idx >= MX_SIG_LIST_SIZE)
+ 109              		.loc 1 39 5 is_stmt 1 view .LVU14
+ 110              		.loc 1 39 17 is_stmt 0 view .LVU15
+ 111 0004 1A4C     		ldr	r4, .L8
+ 112 0006 2478     		ldrb	r4, [r4]	@ zero_extendqisi2
+ 113              		.loc 1 39 8 view .LVU16
+ 114 0008 1F2C     		cmp	r4, #31
+ 115 000a 08D9     		bls	.L5
+ 116              	.LVL7:
+ 117              	.L6:
+  40:bsp/bsp_tools.c ****         while (1)
+ 118              		.loc 1 40 9 is_stmt 1 discriminator 1 view .LVU17
+  41:bsp/bsp_tools.c ****             LOGERROR("[rtos:cbk_register] CreateCallbackTask: sig_idx >= MX_SIG_LIST_SIZE");
+ 119              		.loc 1 41 13 discriminator 1 view .LVU18
+ 120 000c 194B     		ldr	r3, .L8+4
+ 121 000e 0093     		str	r3, [sp]
+ 122 0010 194B     		ldr	r3, .L8+8
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s 			page 4
+
+
+ 123 0012 1A4A     		ldr	r2, .L8+12
+ 124 0014 1A49     		ldr	r1, .L8+16
+ 125 0016 0020     		movs	r0, #0
+ 126 0018 FFF7FEFF 		bl	SEGGER_RTT_printf
+ 127              	.LVL8:
+  40:bsp/bsp_tools.c ****         while (1)
+ 128              		.loc 1 40 15 discriminator 1 view .LVU19
+ 129 001c F6E7     		b	.L6
+ 130              	.LVL9:
+ 131              	.L5:
+  42:bsp/bsp_tools.c **** 
+  43:bsp/bsp_tools.c ****     cbkinfo_list[sig_idx].callback = cbk;
+ 132              		.loc 1 43 5 view .LVU20
+ 133              		.loc 1 43 36 is_stmt 0 view .LVU21
+ 134 001e 194D     		ldr	r5, .L8+20
+ 135 0020 04EB440E 		add	lr, r4, r4, lsl #1
+ 136 0024 05EB8E0C 		add	ip, r5, lr, lsl #2
+ 137 0028 45F82E10 		str	r1, [r5, lr, lsl #2]
+  44:bsp/bsp_tools.c ****     cbkinfo_list[sig_idx].sig = tmp_sig << sig_idx;
+ 138              		.loc 1 44 5 is_stmt 1 view .LVU22
+ 139              		.loc 1 44 41 is_stmt 0 view .LVU23
+ 140 002c 0121     		movs	r1, #1
+ 141              	.LVL10:
+ 142              		.loc 1 44 41 view .LVU24
+ 143 002e A140     		lsls	r1, r1, r4
+ 144              		.loc 1 44 31 view .LVU25
+ 145 0030 CCF80410 		str	r1, [ip, #4]
+  45:bsp/bsp_tools.c ****     cbkinfo_list[sig_idx].ins = ins;
+ 146              		.loc 1 45 5 is_stmt 1 view .LVU26
+ 147              		.loc 1 45 31 is_stmt 0 view .LVU27
+ 148 0034 CCF80820 		str	r2, [ip, #8]
+  46:bsp/bsp_tools.c **** 
+  47:bsp/bsp_tools.c ****     osThreadDef_t threadDef;
+ 149              		.loc 1 47 5 is_stmt 1 view .LVU28
+  48:bsp/bsp_tools.c ****     threadDef.name = name;
+ 150              		.loc 1 48 5 view .LVU29
+ 151              		.loc 1 48 20 is_stmt 0 view .LVU30
+ 152 0038 0390     		str	r0, [sp, #12]
+  49:bsp/bsp_tools.c ****     threadDef.pthread = &CallbackTaskBase;
+ 153              		.loc 1 49 5 is_stmt 1 view .LVU31
+ 154              		.loc 1 49 23 is_stmt 0 view .LVU32
+ 155 003a 134A     		ldr	r2, .L8+24
+ 156              	.LVL11:
+ 157              		.loc 1 49 23 view .LVU33
+ 158 003c 0492     		str	r2, [sp, #16]
+  50:bsp/bsp_tools.c ****     threadDef.tpriority = priority;
+ 159              		.loc 1 50 5 is_stmt 1 view .LVU34
+ 160              		.loc 1 50 25 is_stmt 0 view .LVU35
+ 161 003e ADF81430 		strh	r3, [sp, #20]	@ movhi
+  51:bsp/bsp_tools.c ****     threadDef.instances = 0;
+ 162              		.loc 1 51 5 is_stmt 1 view .LVU36
+ 163              		.loc 1 51 25 is_stmt 0 view .LVU37
+ 164 0042 0023     		movs	r3, #0
+ 165              	.LVL12:
+ 166              		.loc 1 51 25 view .LVU38
+ 167 0044 0693     		str	r3, [sp, #24]
+  52:bsp/bsp_tools.c ****     threadDef.stacksize = 128;
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s 			page 5
+
+
+ 168              		.loc 1 52 5 is_stmt 1 view .LVU39
+ 169              		.loc 1 52 25 is_stmt 0 view .LVU40
+ 170 0046 8023     		movs	r3, #128
+ 171 0048 0793     		str	r3, [sp, #28]
+  53:bsp/bsp_tools.c ****     cbkid_list[sig_idx] = osThreadCreate(&threadDef, (void *)&cbkinfo_list[sig_idx]);
+ 172              		.loc 1 53 5 is_stmt 1 view .LVU41
+ 173              		.loc 1 53 27 is_stmt 0 view .LVU42
+ 174 004a 6146     		mov	r1, ip
+ 175 004c 03A8     		add	r0, sp, #12
+ 176              	.LVL13:
+ 177              		.loc 1 53 27 view .LVU43
+ 178 004e FFF7FEFF 		bl	osThreadCreate
+ 179              	.LVL14:
+ 180              		.loc 1 53 25 view .LVU44
+ 181 0052 0E4B     		ldr	r3, .L8+28
+ 182 0054 43F82400 		str	r0, [r3, r4, lsl #2]
+  54:bsp/bsp_tools.c **** 
+  55:bsp/bsp_tools.c ****     return cbkinfo_list[sig_idx++].sig; // 返回信号量,同时增加索引
+ 183              		.loc 1 55 5 is_stmt 1 view .LVU45
+ 184              		.loc 1 55 32 is_stmt 0 view .LVU46
+ 185 0058 054A     		ldr	r2, .L8
+ 186 005a 1378     		ldrb	r3, [r2]	@ zero_extendqisi2
+ 187 005c 591C     		adds	r1, r3, #1
+ 188 005e 1170     		strb	r1, [r2]
+ 189              		.loc 1 55 35 view .LVU47
+ 190 0060 03EB4303 		add	r3, r3, r3, lsl #1
+ 191 0064 05EB8305 		add	r5, r5, r3, lsl #2
+  56:bsp/bsp_tools.c **** }...
+ 192              		.loc 1 56 1 view .LVU48
+ 193 0068 6868     		ldr	r0, [r5, #4]
+ 194 006a 0BB0     		add	sp, sp, #44
+ 195              	.LCFI4:
+ 196              		.cfi_def_cfa_offset 12
+ 197              		@ sp needed
+ 198 006c 30BD     		pop	{r4, r5, pc}
+ 199              	.L9:
+ 200 006e 00BF     		.align	2
+ 201              	.L8:
+ 202 0070 00000000 		.word	.LANCHOR0
+ 203 0074 5C000000 		.word	.LC3
+ 204 0078 00000000 		.word	.LC0
+ 205 007c 04000000 		.word	.LC1
+ 206 0080 0C000000 		.word	.LC2
+ 207 0084 00000000 		.word	.LANCHOR1
+ 208 0088 00000000 		.word	CallbackTaskBase
+ 209 008c 00000000 		.word	.LANCHOR2
+ 210              		.cfi_endproc
+ 211              	.LFE9:
+ 213              		.section	.bss.cbkid_list,"aw",%nobits
+ 214              		.align	2
+ 215              		.set	.LANCHOR2,. + 0
+ 218              	cbkid_list:
+ 219 0000 00000000 		.space	128
+ 219      00000000 
+ 219      00000000 
+ 219      00000000 
+ 219      00000000 
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s 			page 6
+
+
+ 220              		.section	.bss.cbkinfo_list,"aw",%nobits
+ 221              		.align	2
+ 222              		.set	.LANCHOR1,. + 0
+ 225              	cbkinfo_list:
+ 226 0000 00000000 		.space	384
+ 226      00000000 
+ 226      00000000 
+ 226      00000000 
+ 226      00000000 
+ 227              		.section	.bss.sig_idx,"aw",%nobits
+ 228              		.set	.LANCHOR0,. + 0
+ 231              	sig_idx:
+ 232 0000 00       		.space	1
+ 233              		.text
+ 234              	.Letext0:
+ 235              		.file 2 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+ 236              		.file 3 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+ 237              		.file 4 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
+ 238              		.file 5 "Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h"
+ 239              		.file 6 "Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ 240              		.file 7 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h"
+ 241              		.file 8 "Middlewares/Third_Party/SEGGER/RTT/SEGGER_RTT.h"
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s 			page 7
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 bsp_tools.c
+C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s:20     .text.CallbackTaskBase:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s:25     .text.CallbackTaskBase:00000000 CallbackTaskBase
+C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s:72     .rodata.CreateCallbackTask.str1.4:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s:86     .text.CreateCallbackTask:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s:92     .text.CreateCallbackTask:00000000 CreateCallbackTask
+C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s:202    .text.CreateCallbackTask:00000070 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s:214    .bss.cbkid_list:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s:218    .bss.cbkid_list:00000000 cbkid_list
+C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s:221    .bss.cbkinfo_list:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s:225    .bss.cbkinfo_list:00000000 cbkinfo_list
+C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s:231    .bss.sig_idx:00000000 sig_idx
+C:\Users\ADMINI~1\AppData\Local\Temp\cclIb1aI.s:232    .bss.sig_idx:00000000 $d
+
+UNDEFINED SYMBOLS
+osSignalWait
+SEGGER_RTT_printf
+osThreadCreate

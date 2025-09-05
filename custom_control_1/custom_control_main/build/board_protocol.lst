@@ -1,0 +1,87 @@
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccAv8mxj.s 			page 1
+
+
+   1              		.cpu cortex-m0plus
+   2              		.arch armv6s-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.file	"board_protocol.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.protocol_header_Check,"ax",%progbits
+  18              		.align	1
+  19              		.global	protocol_header_Check
+  20              		.syntax unified
+  21              		.code	16
+  22              		.thumb_func
+  24              	protocol_header_Check:
+  25              	.LVL0:
+  26              	.LFB3:
+  27              		.file 1 "modules/board/board_protocol.c"
+   1:modules/board/board_protocol.c **** #include "board_protocol.h"
+   2:modules/board/board_protocol.c **** 
+   3:modules/board/board_protocol.c **** #include "memory.h"
+   4:modules/board/board_protocol.c **** 
+   5:modules/board/board_protocol.c **** /*检验数据帧头*/
+   6:modules/board/board_protocol.c **** uint8_t protocol_header_Check(uint8_t *rx_buf)
+   7:modules/board/board_protocol.c **** {
+  28              		.loc 1 7 1 view -0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32              		@ link register save eliminated.
+   8:modules/board/board_protocol.c ****     if (rx_buf[0] == PROTOCOL_CMD_ID)
+  33              		.loc 1 8 5 view .LVU1
+  34              		.loc 1 8 15 is_stmt 0 view .LVU2
+  35 0000 0378     		ldrb	r3, [r0]
+  36              		.loc 1 8 8 view .LVU3
+  37 0002 5A2B     		cmp	r3, #90
+  38 0004 01D0     		beq	.L3
+   9:modules/board/board_protocol.c ****     {
+  10:modules/board/board_protocol.c ****         return 1;
+  11:modules/board/board_protocol.c ****     }
+  12:modules/board/board_protocol.c ****     return 0;
+  39              		.loc 1 12 12 view .LVU4
+  40 0006 0020     		movs	r0, #0
+  41              	.LVL1:
+  42              	.L2:
+  13:modules/board/board_protocol.c **** }
+  43              		.loc 1 13 1 view .LVU5
+  44              		@ sp needed
+  45 0008 7047     		bx	lr
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccAv8mxj.s 			page 2
+
+
+  46              	.LVL2:
+  47              	.L3:
+  10:modules/board/board_protocol.c ****     }
+  48              		.loc 1 10 16 view .LVU6
+  49 000a 0120     		movs	r0, #1
+  50              	.LVL3:
+  10:modules/board/board_protocol.c ****     }
+  51              		.loc 1 10 16 view .LVU7
+  52 000c FCE7     		b	.L2
+  53              		.cfi_endproc
+  54              	.LFE3:
+  56              		.text
+  57              	.Letext0:
+  58              		.file 2 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+  59              		.file 3 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccAv8mxj.s 			page 3
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 board_protocol.c
+C:\Users\ADMINI~1\AppData\Local\Temp\ccAv8mxj.s:18     .text.protocol_header_Check:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccAv8mxj.s:24     .text.protocol_header_Check:00000000 protocol_header_Check
+
+NO UNDEFINED SYMBOLS

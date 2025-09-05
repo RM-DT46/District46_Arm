@@ -1,0 +1,104 @@
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccgL8pCd.s 			page 1
+
+
+   1              		.cpu cortex-m0plus
+   2              		.arch armv6s-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.file	"data.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.fputc,"ax",%progbits
+  18              		.align	1
+  19              		.global	fputc
+  20              		.syntax unified
+  21              		.code	16
+  22              		.thumb_func
+  24              	fputc:
+  25              	.LVL0:
+  26              	.LFB293:
+  27              		.file 1 "modules/data/data.c"
+   1:modules/data/data.c **** #include "data.h"
+   2:modules/data/data.c **** #include "stdio.h"
+   3:modules/data/data.c **** #include "usart.h"
+   4:modules/data/data.c **** //重定向printf函数为串口输出
+   5:modules/data/data.c **** int fputc(int ch, FILE *f)
+   6:modules/data/data.c **** {
+  28              		.loc 1 6 1 view -0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 8
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32              		.loc 1 6 1 is_stmt 0 view .LVU1
+  33 0000 00B5     		push	{lr}
+  34              	.LCFI0:
+  35              		.cfi_def_cfa_offset 4
+  36              		.cfi_offset 14, -4
+  37 0002 83B0     		sub	sp, sp, #12
+  38              	.LCFI1:
+  39              		.cfi_def_cfa_offset 16
+  40 0004 0190     		str	r0, [sp, #4]
+   7:modules/data/data.c ****   HAL_UART_Transmit(&huart1, (unsigned char *)&ch, 1, 50);
+  41              		.loc 1 7 3 is_stmt 1 view .LVU2
+  42 0006 3223     		movs	r3, #50
+  43 0008 0122     		movs	r2, #1
+  44 000a 01A9     		add	r1, sp, #4
+  45              	.LVL1:
+  46              		.loc 1 7 3 is_stmt 0 view .LVU3
+  47 000c 0248     		ldr	r0, .L2
+  48              	.LVL2:
+  49              		.loc 1 7 3 view .LVU4
+  50 000e FFF7FEFF 		bl	HAL_UART_Transmit
+  51              	.LVL3:
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccgL8pCd.s 			page 2
+
+
+   8:modules/data/data.c ****   return ch;
+  52              		.loc 1 8 3 is_stmt 1 view .LVU5
+   9:modules/data/data.c **** }
+  53              		.loc 1 9 1 is_stmt 0 view .LVU6
+  54 0012 0198     		ldr	r0, [sp, #4]
+  55 0014 03B0     		add	sp, sp, #12
+  56              		@ sp needed
+  57 0016 00BD     		pop	{pc}
+  58              	.L3:
+  59              		.align	2
+  60              	.L2:
+  61 0018 00000000 		.word	huart1
+  62              		.cfi_endproc
+  63              	.LFE293:
+  65              		.text
+  66              	.Letext0:
+  67              		.file 2 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+  68              		.file 3 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\lib\\g
+  69              		.file 4 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+  70              		.file 5 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+  71              		.file 6 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+  72              		.file 7 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+  73              		.file 8 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+  74              		.file 9 "Drivers/CMSIS/Device/ST/STM32G0xx/Include/stm32g030xx.h"
+  75              		.file 10 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_def.h"
+  76              		.file 11 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_dma.h"
+  77              		.file 12 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_uart.h"
+  78              		.file 13 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_ll_dma.h"
+  79              		.file 14 "Core/Inc/usart.h"
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccgL8pCd.s 			page 3
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 data.c
+C:\Users\ADMINI~1\AppData\Local\Temp\ccgL8pCd.s:18     .text.fputc:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccgL8pCd.s:24     .text.fputc:00000000 fputc
+C:\Users\ADMINI~1\AppData\Local\Temp\ccgL8pCd.s:61     .text.fputc:00000018 $d
+
+UNDEFINED SYMBOLS
+HAL_UART_Transmit
+huart1

@@ -1,0 +1,164 @@
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccAYxWgD.s 			page 1
+
+
+   1              		.cpu cortex-m0plus
+   2              		.arch armv6s-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.file	"robot_cmd.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.RobotInit,"ax",%progbits
+  18              		.align	1
+  19              		.global	RobotInit
+  20              		.syntax unified
+  21              		.code	16
+  22              		.thumb_func
+  24              	RobotInit:
+  25              	.LFB293:
+  26              		.file 1 "application/robot_cmd.c"
+   1:application/robot_cmd.c **** #include "robot_cmd.h"
+   2:application/robot_cmd.c **** #include "mt6816.h"
+   3:application/robot_cmd.c **** #include "boardcomm.h"
+   4:application/robot_cmd.c **** // static Board_Send_s *send_data;
+   5:application/robot_cmd.c **** static Board_Recv_s *recv_data;
+   6:application/robot_cmd.c **** 
+   7:application/robot_cmd.c **** void RobotInit()
+   8:application/robot_cmd.c **** {
+  27              		.loc 1 8 1 view -0
+  28              		.cfi_startproc
+  29              		@ args = 0, pretend = 0, frame = 0
+  30              		@ frame_needed = 0, uses_anonymous_args = 0
+  31 0000 10B5     		push	{r4, lr}
+  32              	.LCFI0:
+  33              		.cfi_def_cfa_offset 8
+  34              		.cfi_offset 4, -8
+  35              		.cfi_offset 14, -4
+   9:application/robot_cmd.c ****     Mt6816Init();
+  36              		.loc 1 9 5 view .LVU1
+  37 0002 FFF7FEFF 		bl	Mt6816Init
+  38              	.LVL0:
+  10:application/robot_cmd.c ****     // send_data=BoardSendInit(&huart1);
+  11:application/robot_cmd.c ****     recv_data=BoardRecvInit(&huart1);
+  39              		.loc 1 11 5 view .LVU2
+  40              		.loc 1 11 15 is_stmt 0 view .LVU3
+  41 0006 0448     		ldr	r0, .L2
+  42 0008 FFF7FEFF 		bl	BoardRecvInit
+  43              	.LVL1:
+  44              		.loc 1 11 14 view .LVU4
+  45 000c 034B     		ldr	r3, .L2+4
+  46 000e 1860     		str	r0, [r3]
+  12:application/robot_cmd.c ****     BoardSendInit(&huart2);
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccAYxWgD.s 			page 2
+
+
+  47              		.loc 1 12 5 is_stmt 1 view .LVU5
+  48 0010 0348     		ldr	r0, .L2+8
+  49 0012 FFF7FEFF 		bl	BoardSendInit
+  50              	.LVL2:
+  13:application/robot_cmd.c **** }
+  51              		.loc 1 13 1 is_stmt 0 view .LVU6
+  52              		@ sp needed
+  53 0016 10BD     		pop	{r4, pc}
+  54              	.L3:
+  55              		.align	2
+  56              	.L2:
+  57 0018 00000000 		.word	huart1
+  58 001c 00000000 		.word	.LANCHOR0
+  59 0020 00000000 		.word	huart2
+  60              		.cfi_endproc
+  61              	.LFE293:
+  63              		.global	__aeabi_ui2f
+  64              		.section	.text.RobotTask,"ax",%progbits
+  65              		.align	1
+  66              		.global	RobotTask
+  67              		.syntax unified
+  68              		.code	16
+  69              		.thumb_func
+  71              	RobotTask:
+  72              	.LFB294:
+  14:application/robot_cmd.c **** 
+  15:application/robot_cmd.c **** 
+  16:application/robot_cmd.c **** void RobotTask()
+  17:application/robot_cmd.c **** {
+  73              		.loc 1 17 1 is_stmt 1 view -0
+  74              		.cfi_startproc
+  75              		@ args = 0, pretend = 0, frame = 0
+  76              		@ frame_needed = 0, uses_anonymous_args = 0
+  77 0000 10B5     		push	{r4, lr}
+  78              	.LCFI1:
+  79              		.cfi_def_cfa_offset 8
+  80              		.cfi_offset 4, -8
+  81              		.cfi_offset 14, -4
+  18:application/robot_cmd.c ****     SetSendAngle(ReadMt6816Angle()) ;
+  82              		.loc 1 18 5 view .LVU8
+  83              		.loc 1 18 18 is_stmt 0 view .LVU9
+  84 0002 FFF7FEFF 		bl	ReadMt6816Angle
+  85              	.LVL3:
+  86              		.loc 1 18 5 view .LVU10
+  87 0006 FFF7FEFF 		bl	__aeabi_ui2f
+  88              	.LVL4:
+  89 000a FFF7FEFF 		bl	SetSendAngle
+  90              	.LVL5:
+  19:application/robot_cmd.c ****     SendBoardData();
+  91              		.loc 1 19 5 is_stmt 1 view .LVU11
+  92 000e FFF7FEFF 		bl	SendBoardData
+  93              	.LVL6:
+  20:application/robot_cmd.c **** }...
+  94              		.loc 1 20 1 is_stmt 0 view .LVU12
+  95              		@ sp needed
+  96 0012 10BD     		pop	{r4, pc}
+  97              		.cfi_endproc
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccAYxWgD.s 			page 3
+
+
+  98              	.LFE294:
+ 100              		.section	.bss.recv_data,"aw",%nobits
+ 101              		.align	2
+ 102              		.set	.LANCHOR0,. + 0
+ 105              	recv_data:
+ 106 0000 00000000 		.space	4
+ 107              		.text
+ 108              	.Letext0:
+ 109              		.file 2 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+ 110              		.file 3 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+ 111              		.file 4 "Drivers/CMSIS/Device/ST/STM32G0xx/Include/stm32g030xx.h"
+ 112              		.file 5 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_def.h"
+ 113              		.file 6 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_dma.h"
+ 114              		.file 7 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_uart.h"
+ 115              		.file 8 "Core/Inc/usart.h"
+ 116              		.file 9 "modules/board/boardcomm.h"
+ 117              		.file 10 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_ll_dma.h"
+ 118              		.file 11 "modules/mt/mt6816.h"
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccAYxWgD.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 robot_cmd.c
+C:\Users\ADMINI~1\AppData\Local\Temp\ccAYxWgD.s:18     .text.RobotInit:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccAYxWgD.s:24     .text.RobotInit:00000000 RobotInit
+C:\Users\ADMINI~1\AppData\Local\Temp\ccAYxWgD.s:57     .text.RobotInit:00000018 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccAYxWgD.s:65     .text.RobotTask:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccAYxWgD.s:71     .text.RobotTask:00000000 RobotTask
+C:\Users\ADMINI~1\AppData\Local\Temp\ccAYxWgD.s:101    .bss.recv_data:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccAYxWgD.s:105    .bss.recv_data:00000000 recv_data
+
+UNDEFINED SYMBOLS
+Mt6816Init
+BoardRecvInit
+BoardSendInit
+huart1
+huart2
+__aeabi_ui2f
+ReadMt6816Angle
+SetSendAngle
+SendBoardData

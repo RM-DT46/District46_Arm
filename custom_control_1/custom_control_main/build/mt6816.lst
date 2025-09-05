@@ -1,0 +1,288 @@
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s 			page 1
+
+
+   1              		.cpu cortex-m0plus
+   2              		.arch armv6s-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.file	"mt6816.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.Mt6816_SPI_Init,"ax",%progbits
+  18              		.align	1
+  19              		.syntax unified
+  20              		.code	16
+  21              		.thumb_func
+  23              	Mt6816_SPI_Init:
+  24              	.LVL0:
+  25              	.LFB293:
+  26              		.file 1 "modules/mt/mt6816.c"
+   1:modules/mt/mt6816.c **** #include "mt6816.h"
+   2:modules/mt/mt6816.c **** SPIInstance *mt6816_ins;
+   3:modules/mt/mt6816.c **** static Mt6816_s mt6816;
+   4:modules/mt/mt6816.c **** 
+   5:modules/mt/mt6816.c **** static SPI_Init_Config_s config = {
+   6:modules/mt/mt6816.c **** 	.spi_handle = &hspi1,
+   7:modules/mt/mt6816.c ****     .GPIOx = GPIOA,
+   8:modules/mt/mt6816.c ****     .cs_pin = GPIO_PIN_4,
+   9:modules/mt/mt6816.c ****     .spi_work_mode = SPI_BLOCK_MODE,
+  10:modules/mt/mt6816.c **** };
+  11:modules/mt/mt6816.c **** 
+  12:modules/mt/mt6816.c **** static void Mt6816_SPI_Init(SPI_Init_Config_s *conf)
+  13:modules/mt/mt6816.c **** {
+  27              		.loc 1 13 1 view -0
+  28              		.cfi_startproc
+  29              		@ args = 0, pretend = 0, frame = 0
+  30              		@ frame_needed = 0, uses_anonymous_args = 0
+  31              		.loc 1 13 1 is_stmt 0 view .LVU1
+  32 0000 10B5     		push	{r4, lr}
+  33              	.LCFI0:
+  34              		.cfi_def_cfa_offset 8
+  35              		.cfi_offset 4, -8
+  36              		.cfi_offset 14, -4
+  14:modules/mt/mt6816.c ****     mt6816_ins->GPIOx=conf->GPIOx;
+  37              		.loc 1 14 5 is_stmt 1 view .LVU2
+  38              		.loc 1 14 15 is_stmt 0 view .LVU3
+  39 0002 054C     		ldr	r4, .L2
+  40 0004 2368     		ldr	r3, [r4]
+  41              		.loc 1 14 22 view .LVU4
+  42 0006 4268     		ldr	r2, [r0, #4]
+  43 0008 5A60     		str	r2, [r3, #4]
+  15:modules/mt/mt6816.c ****     mt6816_ins->cs_pin=conf->cs_pin;
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s 			page 2
+
+
+  44              		.loc 1 15 5 is_stmt 1 view .LVU5
+  45              		.loc 1 15 28 is_stmt 0 view .LVU6
+  46 000a 0289     		ldrh	r2, [r0, #8]
+  47              		.loc 1 15 23 view .LVU7
+  48 000c 1A81     		strh	r2, [r3, #8]
+  16:modules/mt/mt6816.c ****     mt6816_ins = SPIRegister(conf);
+  49              		.loc 1 16 5 is_stmt 1 view .LVU8
+  50              		.loc 1 16 18 is_stmt 0 view .LVU9
+  51 000e FFF7FEFF 		bl	SPIRegister
+  52              	.LVL1:
+  53              		.loc 1 16 16 view .LVU10
+  54 0012 2060     		str	r0, [r4]
+  17:modules/mt/mt6816.c **** }
+  55              		.loc 1 17 1 view .LVU11
+  56              		@ sp needed
+  57 0014 10BD     		pop	{r4, pc}
+  58              	.L3:
+  59 0016 C046     		.align	2
+  60              	.L2:
+  61 0018 00000000 		.word	.LANCHOR0
+  62              		.cfi_endproc
+  63              	.LFE293:
+  65              		.section	.text.Mt6816Init,"ax",%progbits
+  66              		.align	1
+  67              		.global	Mt6816Init
+  68              		.syntax unified
+  69              		.code	16
+  70              		.thumb_func
+  72              	Mt6816Init:
+  73              	.LFB294:
+  18:modules/mt/mt6816.c **** void Mt6816Init()
+  19:modules/mt/mt6816.c **** {
+  74              		.loc 1 19 1 is_stmt 1 view -0
+  75              		.cfi_startproc
+  76              		@ args = 0, pretend = 0, frame = 0
+  77              		@ frame_needed = 0, uses_anonymous_args = 0
+  78 0000 10B5     		push	{r4, lr}
+  79              	.LCFI1:
+  80              		.cfi_def_cfa_offset 8
+  81              		.cfi_offset 4, -8
+  82              		.cfi_offset 14, -4
+  20:modules/mt/mt6816.c **** 	Mt6816_SPI_Init(&config);
+  83              		.loc 1 20 2 view .LVU13
+  84 0002 0548     		ldr	r0, .L5
+  85 0004 FFF7FEFF 		bl	Mt6816_SPI_Init
+  86              	.LVL2:
+  21:modules/mt/mt6816.c **** 	mt6816.Spi_TxData[0]        =0x83;
+  87              		.loc 1 21 2 view .LVU14
+  88              		.loc 1 21 30 is_stmt 0 view .LVU15
+  89 0008 044B     		ldr	r3, .L5+4
+  90 000a 8322     		movs	r2, #131
+  91 000c 1A72     		strb	r2, [r3, #8]
+  22:modules/mt/mt6816.c **** 	mt6816.Spi_TxData[1]        =0xff;
+  92              		.loc 1 22 2 is_stmt 1 view .LVU16
+  93              		.loc 1 22 30 is_stmt 0 view .LVU17
+  94 000e 7C32     		adds	r2, r2, #124
+  95 0010 5A72     		strb	r2, [r3, #9]
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s 			page 3
+
+
+  23:modules/mt/mt6816.c **** 	mt6816.Spi_TxData[2]        =0xff;
+  96              		.loc 1 23 2 is_stmt 1 view .LVU18
+  97              		.loc 1 23 30 is_stmt 0 view .LVU19
+  98 0012 9A72     		strb	r2, [r3, #10]
+  24:modules/mt/mt6816.c **** 	mt6816.Spi_TxData[3]        =0xff;
+  99              		.loc 1 24 2 is_stmt 1 view .LVU20
+ 100              		.loc 1 24 30 is_stmt 0 view .LVU21
+ 101 0014 DA72     		strb	r2, [r3, #11]
+  25:modules/mt/mt6816.c **** }
+ 102              		.loc 1 25 1 view .LVU22
+ 103              		@ sp needed
+ 104 0016 10BD     		pop	{r4, pc}
+ 105              	.L6:
+ 106              		.align	2
+ 107              	.L5:
+ 108 0018 00000000 		.word	.LANCHOR1
+ 109 001c 00000000 		.word	.LANCHOR2
+ 110              		.cfi_endproc
+ 111              	.LFE294:
+ 113              		.section	.text.ReadMt6816Angle,"ax",%progbits
+ 114              		.align	1
+ 115              		.global	ReadMt6816Angle
+ 116              		.syntax unified
+ 117              		.code	16
+ 118              		.thumb_func
+ 120              	ReadMt6816Angle:
+ 121              	.LFB295:
+  26:modules/mt/mt6816.c **** unsigned int ReadMt6816Angle()
+  27:modules/mt/mt6816.c **** {
+ 122              		.loc 1 27 1 is_stmt 1 view -0
+ 123              		.cfi_startproc
+ 124              		@ args = 0, pretend = 0, frame = 0
+ 125              		@ frame_needed = 0, uses_anonymous_args = 0
+ 126 0000 10B5     		push	{r4, lr}
+ 127              	.LCFI2:
+ 128              		.cfi_def_cfa_offset 8
+ 129              		.cfi_offset 4, -8
+ 130              		.cfi_offset 14, -4
+  28:modules/mt/mt6816.c **** 	SPITransRecv(mt6816_ins, &mt6816.Spi_TxData[0], &mt6816.Spi_pRxData[0],0x03);
+ 131              		.loc 1 28 2 view .LVU24
+ 132 0002 0C4C     		ldr	r4, .L9
+ 133 0004 2200     		movs	r2, r4
+ 134 0006 0C32     		adds	r2, r2, #12
+ 135 0008 2100     		movs	r1, r4
+ 136 000a 0831     		adds	r1, r1, #8
+ 137 000c 0A4B     		ldr	r3, .L9+4
+ 138 000e 1868     		ldr	r0, [r3]
+ 139 0010 0323     		movs	r3, #3
+ 140 0012 FFF7FEFF 		bl	SPITransRecv
+ 141              	.LVL3:
+  29:modules/mt/mt6816.c **** 	uint8_t	status = mt6816.Spi_pRxData[2]&0x02; 
+ 142              		.loc 1 29 2 view .LVU25
+ 143              		.loc 1 29 37 is_stmt 0 view .LVU26
+ 144 0016 A17B     		ldrb	r1, [r4, #14]
+ 145              	.LVL4:
+  30:modules/mt/mt6816.c **** 	if(status==0)
+ 146              		.loc 1 30 2 is_stmt 1 view .LVU27
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s 			page 4
+
+
+ 147              		.loc 1 30 4 is_stmt 0 view .LVU28
+ 148 0018 8B07     		lsls	r3, r1, #30
+ 149 001a 07D4     		bmi	.L8
+  31:modules/mt/mt6816.c **** 	mt6816.Angle =(((mt6816.Spi_pRxData[1]&0x00ff)<<8)|(mt6816.Spi_pRxData[2]&0x00fc))>>2;;////14bits 
+ 150              		.loc 1 31 2 is_stmt 1 view .LVU29
+ 151              		.loc 1 31 37 is_stmt 0 view .LVU30
+ 152 001c 0548     		ldr	r0, .L9
+ 153 001e 437B     		ldrb	r3, [r0, #13]
+ 154              		.loc 1 31 48 view .LVU31
+ 155 0020 1B02     		lsls	r3, r3, #8
+ 156              		.loc 1 31 75 view .LVU32
+ 157 0022 0322     		movs	r2, #3
+ 158 0024 9143     		bics	r1, r2
+ 159              	.LVL5:
+ 160              		.loc 1 31 52 view .LVU33
+ 161 0026 0B43     		orrs	r3, r1
+ 162              		.loc 1 31 84 view .LVU34
+ 163 0028 9B10     		asrs	r3, r3, #2
+ 164              		.loc 1 31 15 view .LVU35
+ 165 002a 0360     		str	r3, [r0]
+ 166              	.L8:
+ 167              		.loc 1 31 88 is_stmt 1 discriminator 1 view .LVU36
+  32:modules/mt/mt6816.c **** 	return mt6816.Angle;
+ 168              		.loc 1 32 2 discriminator 1 view .LVU37
+ 169              		.loc 1 32 15 is_stmt 0 discriminator 1 view .LVU38
+ 170 002c 014B     		ldr	r3, .L9
+ 171 002e 1868     		ldr	r0, [r3]
+  33:modules/mt/mt6816.c **** }...
+ 172              		.loc 1 33 1 discriminator 1 view .LVU39
+ 173              		@ sp needed
+ 174              	.LVL6:
+ 175              		.loc 1 33 1 discriminator 1 view .LVU40
+ 176 0030 10BD     		pop	{r4, pc}
+ 177              	.L10:
+ 178 0032 C046     		.align	2
+ 179              	.L9:
+ 180 0034 00000000 		.word	.LANCHOR2
+ 181 0038 00000000 		.word	.LANCHOR0
+ 182              		.cfi_endproc
+ 183              	.LFE295:
+ 185              		.global	mt6816_ins
+ 186              		.section	.bss.mt6816,"aw",%nobits
+ 187              		.align	2
+ 188              		.set	.LANCHOR2,. + 0
+ 191              	mt6816:
+ 192 0000 00000000 		.space	16
+ 192      00000000 
+ 192      00000000 
+ 192      00000000 
+ 193              		.section	.bss.mt6816_ins,"aw",%nobits
+ 194              		.align	2
+ 195              		.set	.LANCHOR0,. + 0
+ 198              	mt6816_ins:
+ 199 0000 00000000 		.space	4
+ 200              		.section	.data.config,"aw"
+ 201              		.align	2
+ 202              		.set	.LANCHOR1,. + 0
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s 			page 5
+
+
+ 205              	config:
+ 206 0000 00000000 		.word	hspi1
+ 207 0004 00000050 		.word	1342177280
+ 208 0008 1000     		.short	16
+ 209 000a 00       		.byte	0
+ 210 000b 00000000 		.space	9
+ 210      00000000 
+ 210      00
+ 211              		.text
+ 212              	.Letext0:
+ 213              		.file 2 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+ 214              		.file 3 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+ 215              		.file 4 "Drivers/CMSIS/Device/ST/STM32G0xx/Include/stm32g030xx.h"
+ 216              		.file 5 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_def.h"
+ 217              		.file 6 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_dma.h"
+ 218              		.file 7 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_spi.h"
+ 219              		.file 8 "bsp/spi/bsp_spi.h"
+ 220              		.file 9 "modules/mt/mt6816.h"
+ 221              		.file 10 "Core/Inc/spi.h"
+ 222              		.file 11 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_ll_dma.h"
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s 			page 6
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 mt6816.c
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s:18     .text.Mt6816_SPI_Init:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s:23     .text.Mt6816_SPI_Init:00000000 Mt6816_SPI_Init
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s:61     .text.Mt6816_SPI_Init:00000018 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s:66     .text.Mt6816Init:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s:72     .text.Mt6816Init:00000000 Mt6816Init
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s:108    .text.Mt6816Init:00000018 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s:114    .text.ReadMt6816Angle:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s:120    .text.ReadMt6816Angle:00000000 ReadMt6816Angle
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s:180    .text.ReadMt6816Angle:00000034 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s:198    .bss.mt6816_ins:00000000 mt6816_ins
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s:187    .bss.mt6816:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s:191    .bss.mt6816:00000000 mt6816
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s:194    .bss.mt6816_ins:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s:201    .data.config:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHMbtcH.s:205    .data.config:00000000 config
+
+UNDEFINED SYMBOLS
+SPIRegister
+SPITransRecv
+hspi1

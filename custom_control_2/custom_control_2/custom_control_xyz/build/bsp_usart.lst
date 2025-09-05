@@ -1,0 +1,834 @@
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"bsp_usart.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.section	.text.USARTServiceInit,"ax",%progbits
+  20              		.align	1
+  21              		.global	USARTServiceInit
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	USARTServiceInit:
+  27              	.LVL0:
+  28              	.LFB243:
+  29              		.file 1 "bsp/usart/bsp_usart.c"
+   1:bsp/usart/bsp_usart.c **** #include "bsp_usart.h"
+   2:bsp/usart/bsp_usart.c **** #include "bsp_log.h"
+   3:bsp/usart/bsp_usart.c **** #include "stdlib.h"
+   4:bsp/usart/bsp_usart.c **** #include "memory.h"
+   5:bsp/usart/bsp_usart.c **** #include "cmsis_os.h"
+   6:bsp/usart/bsp_usart.c **** /* usart service instance, modules' info would be recoreded here using USARTRegister() */
+   7:bsp/usart/bsp_usart.c **** /* usart服务实例,所有注册了usart的模块信息会被保存在这里 */
+   8:bsp/usart/bsp_usart.c **** static uint8_t idx;
+   9:bsp/usart/bsp_usart.c **** static USARTInstance *usart_instance[DEVICE_USART_CNT] = {NULL};
+  10:bsp/usart/bsp_usart.c **** 
+  11:bsp/usart/bsp_usart.c **** /**
+  12:bsp/usart/bsp_usart.c ****  * @brief 启动串口服务,会在每个实例注册之后自动启用接收,当前实现为DMA接
+  13:bsp/usart/bsp_usart.c ****  *
+  14:bsp/usart/bsp_usart.c ****  * @todo 串口服务会在每个实例注册之后自动启用接收,当前实现为DMA接收,后�
+  15:bsp/usart/bsp_usart.c ****  *       可能还要将此函数修改为extern,使得module可以控制串口的启停
+  16:bsp/usart/bsp_usart.c ****  *
+  17:bsp/usart/bsp_usart.c ****  * @param _instance instance owned by module,模块拥有的串口实例
+  18:bsp/usart/bsp_usart.c ****  */
+  19:bsp/usart/bsp_usart.c **** void USARTServiceInit(USARTInstance *_instance)
+  20:bsp/usart/bsp_usart.c **** {
+  30              		.loc 1 20 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		.loc 1 20 1 is_stmt 0 view .LVU1
+  35 0000 10B5     		push	{r4, lr}
+  36              	.LCFI0:
+  37              		.cfi_def_cfa_offset 8
+  38              		.cfi_offset 4, -8
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s 			page 2
+
+
+  39              		.cfi_offset 14, -4
+  40 0002 0446     		mov	r4, r0
+  21:bsp/usart/bsp_usart.c ****     HAL_UARTEx_ReceiveToIdle_DMA(_instance->usart_handle, _instance->recv_buff, _instance->recv_buf
+  41              		.loc 1 21 5 is_stmt 1 view .LVU2
+  42 0004 90F80021 		ldrb	r2, [r0, #256]	@ zero_extendqisi2
+  43 0008 0146     		mov	r1, r0
+  44 000a D0F80401 		ldr	r0, [r0, #260]
+  45              	.LVL1:
+  46              		.loc 1 21 5 is_stmt 0 view .LVU3
+  47 000e FFF7FEFF 		bl	HAL_UARTEx_ReceiveToIdle_DMA
+  48              	.LVL2:
+  22:bsp/usart/bsp_usart.c ****     // 关闭dma half transfer中断防止两次进入HAL_UARTEx_RxEventCallback()
+  23:bsp/usart/bsp_usart.c ****     // 这是HAL库的一个设计失误,发生DMA传输完成/半完成以及串口IDLE中断都�
+  24:bsp/usart/bsp_usart.c ****     // 我们只希望处理第一种和第三种情况,因此直接关闭DMA半传输中断
+  25:bsp/usart/bsp_usart.c ****     __HAL_DMA_DISABLE_IT(_instance->usart_handle->hdmarx, DMA_IT_HT);
+  49              		.loc 1 25 5 is_stmt 1 view .LVU4
+  50 0012 D4F80431 		ldr	r3, [r4, #260]
+  51 0016 9B6B     		ldr	r3, [r3, #56]
+  52 0018 1A68     		ldr	r2, [r3]
+  53 001a 1368     		ldr	r3, [r2]
+  54 001c 23F00803 		bic	r3, r3, #8
+  55 0020 1360     		str	r3, [r2]
+  26:bsp/usart/bsp_usart.c **** }
+  56              		.loc 1 26 1 is_stmt 0 view .LVU5
+  57 0022 10BD     		pop	{r4, pc}
+  58              		.loc 1 26 1 view .LVU6
+  59              		.cfi_endproc
+  60              	.LFE243:
+  62              		.section	.rodata.USARTRegister.str1.4,"aMS",%progbits,1
+  63              		.align	2
+  64              	.LC0:
+  65 0000 453A00   		.ascii	"E:\000"
+  66 0003 00       		.align	2
+  67              	.LC1:
+  68 0004 1B5B313B 		.ascii	"\033[1;31m\000"
+  68      33316D00 
+  69              		.align	2
+  70              	.LC2:
+  71 000c 20202573 		.ascii	"  %s%s[bsp_usart] USART exceed max instance count!\015"
+  71      25735B62 
+  71      73705F75 
+  71      73617274 
+  71      5D205553 
+  72 003f 0A257300 		.ascii	"\012%s\000"
+  73 0043 00       		.align	2
+  74              	.LC3:
+  75 0044 1B5B306D 		.ascii	"\033[0m\000"
+  75      00
+  76 0049 000000   		.align	2
+  77              	.LC4:
+  78 004c 20202573 		.ascii	"  %s%s[bsp_usart] USART instance already registered"
+  78      25735B62 
+  78      73705F75 
+  78      73617274 
+  78      5D205553 
+  79 007f 210D0A25 		.ascii	"!\015\012%s\000"
+  79      7300
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s 			page 3
+
+
+  80              		.section	.text.USARTRegister,"ax",%progbits
+  81              		.align	1
+  82              		.global	USARTRegister
+  83              		.syntax unified
+  84              		.thumb
+  85              		.thumb_func
+  87              	USARTRegister:
+  88              	.LVL3:
+  89              	.LFB244:
+  27:bsp/usart/bsp_usart.c **** 
+  28:bsp/usart/bsp_usart.c **** USARTInstance *USARTRegister(USART_Init_Config_s *init_config)
+  29:bsp/usart/bsp_usart.c **** {
+  90              		.loc 1 29 1 is_stmt 1 view -0
+  91              		.cfi_startproc
+  92              		@ args = 0, pretend = 0, frame = 0
+  93              		@ frame_needed = 0, uses_anonymous_args = 0
+  94              		.loc 1 29 1 is_stmt 0 view .LVU8
+  95 0000 70B5     		push	{r4, r5, r6, lr}
+  96              	.LCFI1:
+  97              		.cfi_def_cfa_offset 16
+  98              		.cfi_offset 4, -16
+  99              		.cfi_offset 5, -12
+ 100              		.cfi_offset 6, -8
+ 101              		.cfi_offset 14, -4
+ 102 0002 82B0     		sub	sp, sp, #8
+ 103              	.LCFI2:
+ 104              		.cfi_def_cfa_offset 24
+  30:bsp/usart/bsp_usart.c ****     if (idx >= DEVICE_USART_CNT) // 超过最大实例数
+ 105              		.loc 1 30 5 is_stmt 1 view .LVU9
+ 106              		.loc 1 30 13 is_stmt 0 view .LVU10
+ 107 0004 214B     		ldr	r3, .L12
+ 108 0006 1D78     		ldrb	r5, [r3]	@ zero_extendqisi2
+ 109              		.loc 1 30 8 view .LVU11
+ 110 0008 022D     		cmp	r5, #2
+ 111 000a 1DD9     		bls	.L9
+ 112              	.LVL4:
+ 113              	.L5:
+  31:bsp/usart/bsp_usart.c ****         while (1)
+ 114              		.loc 1 31 9 is_stmt 1 discriminator 1 view .LVU12
+  32:bsp/usart/bsp_usart.c ****             LOGERROR("[bsp_usart] USART exceed max instance count!");
+ 115              		.loc 1 32 13 discriminator 1 view .LVU13
+ 116 000c 204B     		ldr	r3, .L12+4
+ 117 000e 0093     		str	r3, [sp]
+ 118 0010 204B     		ldr	r3, .L12+8
+ 119 0012 214A     		ldr	r2, .L12+12
+ 120 0014 2149     		ldr	r1, .L12+16
+ 121 0016 0020     		movs	r0, #0
+ 122 0018 FFF7FEFF 		bl	SEGGER_RTT_printf
+ 123              	.LVL5:
+  31:bsp/usart/bsp_usart.c ****         while (1)
+ 124              		.loc 1 31 15 discriminator 1 view .LVU14
+ 125 001c F6E7     		b	.L5
+ 126              	.LVL6:
+ 127              	.L6:
+ 128              	.LBB2:
+  33:bsp/usart/bsp_usart.c **** 
+  34:bsp/usart/bsp_usart.c ****     for (uint8_t i = 0; i < idx; i++) // 检查是否已经注册过
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s 			page 4
+
+
+ 129              		.loc 1 34 34 discriminator 2 view .LVU15
+ 130              		.loc 1 34 35 is_stmt 0 discriminator 2 view .LVU16
+ 131 001e 0133     		adds	r3, r3, #1
+ 132              	.LVL7:
+ 133              		.loc 1 34 35 discriminator 2 view .LVU17
+ 134 0020 DBB2     		uxtb	r3, r3
+ 135              	.LVL8:
+ 136              	.L4:
+ 137              		.loc 1 34 25 is_stmt 1 discriminator 1 view .LVU18
+ 138              		.loc 1 34 5 is_stmt 0 discriminator 1 view .LVU19
+ 139 0022 9D42     		cmp	r5, r3
+ 140 0024 13D9     		bls	.L11
+  35:bsp/usart/bsp_usart.c ****         if (usart_instance[i]->usart_handle == init_config->usart_handle)
+ 141              		.loc 1 35 9 is_stmt 1 view .LVU20
+ 142              		.loc 1 35 27 is_stmt 0 view .LVU21
+ 143 0026 1E4A     		ldr	r2, .L12+20
+ 144 0028 52F82320 		ldr	r2, [r2, r3, lsl #2]
+ 145              		.loc 1 35 30 view .LVU22
+ 146 002c D2F80411 		ldr	r1, [r2, #260]
+ 147              		.loc 1 35 59 view .LVU23
+ 148 0030 6268     		ldr	r2, [r4, #4]
+ 149              		.loc 1 35 12 view .LVU24
+ 150 0032 9142     		cmp	r1, r2
+ 151 0034 F3D1     		bne	.L6
+ 152              	.LVL9:
+ 153              	.L7:
+  36:bsp/usart/bsp_usart.c ****             while (1)
+ 154              		.loc 1 36 13 is_stmt 1 discriminator 1 view .LVU25
+  37:bsp/usart/bsp_usart.c ****                 LOGERROR("[bsp_usart] USART instance already registered!");
+ 155              		.loc 1 37 17 discriminator 1 view .LVU26
+ 156 0036 164B     		ldr	r3, .L12+4
+ 157 0038 0093     		str	r3, [sp]
+ 158 003a 164B     		ldr	r3, .L12+8
+ 159 003c 164A     		ldr	r2, .L12+12
+ 160 003e 1949     		ldr	r1, .L12+24
+ 161 0040 0020     		movs	r0, #0
+ 162 0042 FFF7FEFF 		bl	SEGGER_RTT_printf
+ 163              	.LVL10:
+  36:bsp/usart/bsp_usart.c ****             while (1)
+ 164              		.loc 1 36 19 discriminator 1 view .LVU27
+ 165 0046 F6E7     		b	.L7
+ 166              	.LVL11:
+ 167              	.L9:
+  36:bsp/usart/bsp_usart.c ****             while (1)
+ 168              		.loc 1 36 19 is_stmt 0 discriminator 1 view .LVU28
+ 169 0048 0446     		mov	r4, r0
+  34:bsp/usart/bsp_usart.c ****         if (usart_instance[i]->usart_handle == init_config->usart_handle)
+ 170              		.loc 1 34 18 view .LVU29
+ 171 004a 0023     		movs	r3, #0
+ 172 004c E9E7     		b	.L4
+ 173              	.LVL12:
+ 174              	.L11:
+  34:bsp/usart/bsp_usart.c ****         if (usart_instance[i]->usart_handle == init_config->usart_handle)
+ 175              		.loc 1 34 18 view .LVU30
+ 176              	.LBE2:
+  38:bsp/usart/bsp_usart.c **** 
+  39:bsp/usart/bsp_usart.c ****     USARTInstance *instance = (USARTInstance *)malloc(sizeof(USARTInstance));
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s 			page 5
+
+
+ 177              		.loc 1 39 5 is_stmt 1 view .LVU31
+ 178              		.loc 1 39 48 is_stmt 0 view .LVU32
+ 179 004e 4FF48670 		mov	r0, #268
+ 180              	.LVL13:
+ 181              		.loc 1 39 48 view .LVU33
+ 182 0052 FFF7FEFF 		bl	malloc
+ 183              	.LVL14:
+ 184              		.loc 1 39 48 view .LVU34
+ 185 0056 0646     		mov	r6, r0
+ 186              	.LVL15:
+  40:bsp/usart/bsp_usart.c ****     memset(instance, 0, sizeof(USARTInstance));
+ 187              		.loc 1 40 5 is_stmt 1 view .LVU35
+ 188 0058 4FF48672 		mov	r2, #268
+ 189 005c 0021     		movs	r1, #0
+ 190 005e FFF7FEFF 		bl	memset
+ 191              	.LVL16:
+  41:bsp/usart/bsp_usart.c **** 
+  42:bsp/usart/bsp_usart.c ****     instance->usart_handle = init_config->usart_handle;
+ 192              		.loc 1 42 5 view .LVU36
+ 193              		.loc 1 42 41 is_stmt 0 view .LVU37
+ 194 0062 6368     		ldr	r3, [r4, #4]
+ 195              		.loc 1 42 28 view .LVU38
+ 196 0064 C6F80431 		str	r3, [r6, #260]
+  43:bsp/usart/bsp_usart.c ****     instance->recv_buff_size = init_config->recv_buff_size;
+ 197              		.loc 1 43 5 is_stmt 1 view .LVU39
+ 198              		.loc 1 43 43 is_stmt 0 view .LVU40
+ 199 0068 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 200              		.loc 1 43 30 view .LVU41
+ 201 006a 86F80031 		strb	r3, [r6, #256]
+  44:bsp/usart/bsp_usart.c ****     instance->module_callback = init_config->module_callback;
+ 202              		.loc 1 44 5 is_stmt 1 view .LVU42
+ 203              		.loc 1 44 44 is_stmt 0 view .LVU43
+ 204 006e A368     		ldr	r3, [r4, #8]
+ 205              		.loc 1 44 31 view .LVU44
+ 206 0070 C6F80831 		str	r3, [r6, #264]
+  45:bsp/usart/bsp_usart.c **** 
+  46:bsp/usart/bsp_usart.c ****     usart_instance[idx++] = instance;
+ 207              		.loc 1 46 5 is_stmt 1 view .LVU45
+ 208              		.loc 1 46 23 is_stmt 0 view .LVU46
+ 209 0074 6A1C     		adds	r2, r5, #1
+ 210 0076 054B     		ldr	r3, .L12
+ 211 0078 1A70     		strb	r2, [r3]
+ 212              		.loc 1 46 27 view .LVU47
+ 213 007a 094B     		ldr	r3, .L12+20
+ 214 007c 43F82560 		str	r6, [r3, r5, lsl #2]
+  47:bsp/usart/bsp_usart.c ****     USARTServiceInit(instance);
+ 215              		.loc 1 47 5 is_stmt 1 view .LVU48
+ 216 0080 3046     		mov	r0, r6
+ 217 0082 FFF7FEFF 		bl	USARTServiceInit
+ 218              	.LVL17:
+  48:bsp/usart/bsp_usart.c ****     return instance;
+ 219              		.loc 1 48 5 view .LVU49
+  49:bsp/usart/bsp_usart.c **** }
+ 220              		.loc 1 49 1 is_stmt 0 view .LVU50
+ 221 0086 3046     		mov	r0, r6
+ 222 0088 02B0     		add	sp, sp, #8
+ 223              	.LCFI3:
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s 			page 6
+
+
+ 224              		.cfi_def_cfa_offset 16
+ 225              		@ sp needed
+ 226 008a 70BD     		pop	{r4, r5, r6, pc}
+ 227              	.LVL18:
+ 228              	.L13:
+ 229              		.loc 1 49 1 view .LVU51
+ 230              		.align	2
+ 231              	.L12:
+ 232 008c 00000000 		.word	.LANCHOR0
+ 233 0090 44000000 		.word	.LC3
+ 234 0094 00000000 		.word	.LC0
+ 235 0098 04000000 		.word	.LC1
+ 236 009c 0C000000 		.word	.LC2
+ 237 00a0 00000000 		.word	.LANCHOR1
+ 238 00a4 4C000000 		.word	.LC4
+ 239              		.cfi_endproc
+ 240              	.LFE244:
+ 242              		.section	.text.USARTSend,"ax",%progbits
+ 243              		.align	1
+ 244              		.global	USARTSend
+ 245              		.syntax unified
+ 246              		.thumb
+ 247              		.thumb_func
+ 249              	USARTSend:
+ 250              	.LVL19:
+ 251              	.LFB245:
+  50:bsp/usart/bsp_usart.c **** 
+  51:bsp/usart/bsp_usart.c **** /* @todo 当前仅进行了形式上的封装,后续要进一步考虑是否将module的行为与bs
+  52:bsp/usart/bsp_usart.c **** void USARTSend(USARTInstance *_instance, uint8_t *send_buf, uint16_t send_size, USART_TRANSFER_MODE
+  53:bsp/usart/bsp_usart.c **** {
+ 252              		.loc 1 53 1 is_stmt 1 view -0
+ 253              		.cfi_startproc
+ 254              		@ args = 0, pretend = 0, frame = 0
+ 255              		@ frame_needed = 0, uses_anonymous_args = 0
+ 256              		.loc 1 53 1 is_stmt 0 view .LVU53
+ 257 0000 08B5     		push	{r3, lr}
+ 258              	.LCFI4:
+ 259              		.cfi_def_cfa_offset 8
+ 260              		.cfi_offset 3, -8
+ 261              		.cfi_offset 14, -4
+  54:bsp/usart/bsp_usart.c ****     switch (mode)
+ 262              		.loc 1 54 5 is_stmt 1 view .LVU54
+ 263 0002 022B     		cmp	r3, #2
+ 264 0004 0AD0     		beq	.L15
+ 265 0006 032B     		cmp	r3, #3
+ 266 0008 0DD0     		beq	.L16
+ 267 000a 012B     		cmp	r3, #1
+ 268 000c 00D0     		beq	.L20
+ 269              	.L17:
+  55:bsp/usart/bsp_usart.c ****     {
+  56:bsp/usart/bsp_usart.c ****     case USART_TRANSFER_BLOCKING:
+  57:bsp/usart/bsp_usart.c ****         HAL_UART_Transmit(_instance->usart_handle, send_buf, send_size, 100);
+  58:bsp/usart/bsp_usart.c ****         break;
+  59:bsp/usart/bsp_usart.c ****     case USART_TRANSFER_IT:
+  60:bsp/usart/bsp_usart.c ****         HAL_UART_Transmit_IT(_instance->usart_handle, send_buf, send_size);
+  61:bsp/usart/bsp_usart.c ****         break;
+  62:bsp/usart/bsp_usart.c ****     case USART_TRANSFER_DMA:
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s 			page 7
+
+
+  63:bsp/usart/bsp_usart.c ****         HAL_UART_Transmit_DMA(_instance->usart_handle, send_buf, send_size);
+  64:bsp/usart/bsp_usart.c ****         break;
+  65:bsp/usart/bsp_usart.c ****     default:
+  66:bsp/usart/bsp_usart.c ****         while (1)
+ 270              		.loc 1 66 9 discriminator 1 view .LVU55
+  67:bsp/usart/bsp_usart.c ****             ; // illegal mode! check your code context! 检查定义instance的代码上下文,可�
+ 271              		.loc 1 67 13 discriminator 1 view .LVU56
+  66:bsp/usart/bsp_usart.c ****             ; // illegal mode! check your code context! 检查定义instance的代码上下文,可�
+ 272              		.loc 1 66 15 discriminator 1 view .LVU57
+ 273 000e FEE7     		b	.L17
+ 274              	.L20:
+  57:bsp/usart/bsp_usart.c ****         break;
+ 275              		.loc 1 57 9 view .LVU58
+ 276 0010 6423     		movs	r3, #100
+ 277              	.LVL20:
+  57:bsp/usart/bsp_usart.c ****         break;
+ 278              		.loc 1 57 9 is_stmt 0 view .LVU59
+ 279 0012 D0F80401 		ldr	r0, [r0, #260]
+ 280              	.LVL21:
+  57:bsp/usart/bsp_usart.c ****         break;
+ 281              		.loc 1 57 9 view .LVU60
+ 282 0016 FFF7FEFF 		bl	HAL_UART_Transmit
+ 283              	.LVL22:
+  58:bsp/usart/bsp_usart.c ****     case USART_TRANSFER_IT:
+ 284              		.loc 1 58 9 is_stmt 1 view .LVU61
+ 285              	.L14:
+  68:bsp/usart/bsp_usart.c ****         break;
+  69:bsp/usart/bsp_usart.c ****     }
+  70:bsp/usart/bsp_usart.c **** }
+ 286              		.loc 1 70 1 is_stmt 0 view .LVU62
+ 287 001a 08BD     		pop	{r3, pc}
+ 288              	.LVL23:
+ 289              	.L15:
+  60:bsp/usart/bsp_usart.c ****         break;
+ 290              		.loc 1 60 9 is_stmt 1 view .LVU63
+ 291 001c D0F80401 		ldr	r0, [r0, #260]
+ 292              	.LVL24:
+  60:bsp/usart/bsp_usart.c ****         break;
+ 293              		.loc 1 60 9 is_stmt 0 view .LVU64
+ 294 0020 FFF7FEFF 		bl	HAL_UART_Transmit_IT
+ 295              	.LVL25:
+  61:bsp/usart/bsp_usart.c ****     case USART_TRANSFER_DMA:
+ 296              		.loc 1 61 9 is_stmt 1 view .LVU65
+ 297 0024 F9E7     		b	.L14
+ 298              	.LVL26:
+ 299              	.L16:
+  63:bsp/usart/bsp_usart.c ****         break;
+ 300              		.loc 1 63 9 view .LVU66
+ 301 0026 D0F80401 		ldr	r0, [r0, #260]
+ 302              	.LVL27:
+  63:bsp/usart/bsp_usart.c ****         break;
+ 303              		.loc 1 63 9 is_stmt 0 view .LVU67
+ 304 002a FFF7FEFF 		bl	HAL_UART_Transmit_DMA
+ 305              	.LVL28:
+  64:bsp/usart/bsp_usart.c ****     default:
+ 306              		.loc 1 64 9 is_stmt 1 view .LVU68
+ 307 002e F4E7     		b	.L14
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s 			page 8
+
+
+ 308              		.cfi_endproc
+ 309              	.LFE245:
+ 311              		.section	.text.USARTIsReady,"ax",%progbits
+ 312              		.align	1
+ 313              		.global	USARTIsReady
+ 314              		.syntax unified
+ 315              		.thumb
+ 316              		.thumb_func
+ 318              	USARTIsReady:
+ 319              	.LVL29:
+ 320              	.LFB246:
+  71:bsp/usart/bsp_usart.c **** 
+  72:bsp/usart/bsp_usart.c **** /* 串口发送时,gstate会被设为BUSY_TX */
+  73:bsp/usart/bsp_usart.c **** uint8_t USARTIsReady(USARTInstance *_instance)
+  74:bsp/usart/bsp_usart.c **** {
+ 321              		.loc 1 74 1 view -0
+ 322              		.cfi_startproc
+ 323              		@ args = 0, pretend = 0, frame = 0
+ 324              		@ frame_needed = 0, uses_anonymous_args = 0
+ 325              		@ link register save eliminated.
+  75:bsp/usart/bsp_usart.c ****     if (_instance->usart_handle->gState | HAL_UART_STATE_BUSY_TX)
+ 326              		.loc 1 75 5 view .LVU70
+ 327              		.loc 1 75 18 is_stmt 0 view .LVU71
+ 328 0000 D0F80431 		ldr	r3, [r0, #260]
+ 329              		.loc 1 75 32 view .LVU72
+ 330 0004 93F83D30 		ldrb	r3, [r3, #61]	@ zero_extendqisi2
+  76:bsp/usart/bsp_usart.c ****         return 0;
+ 331              		.loc 1 76 9 is_stmt 1 view .LVU73
+  77:bsp/usart/bsp_usart.c ****     else
+  78:bsp/usart/bsp_usart.c ****         return 1;
+  79:bsp/usart/bsp_usart.c **** }
+ 332              		.loc 1 79 1 is_stmt 0 view .LVU74
+ 333 0008 0020     		movs	r0, #0
+ 334              	.LVL30:
+ 335              		.loc 1 79 1 view .LVU75
+ 336 000a 7047     		bx	lr
+ 337              		.cfi_endproc
+ 338              	.LFE246:
+ 340              		.section	.text.HAL_UARTEx_RxEventCallback,"ax",%progbits
+ 341              		.align	1
+ 342              		.global	HAL_UARTEx_RxEventCallback
+ 343              		.syntax unified
+ 344              		.thumb
+ 345              		.thumb_func
+ 347              	HAL_UARTEx_RxEventCallback:
+ 348              	.LVL31:
+ 349              	.LFB247:
+  80:bsp/usart/bsp_usart.c **** 
+  81:bsp/usart/bsp_usart.c **** /**
+  82:bsp/usart/bsp_usart.c ****  * @brief 每次dma/idle中断发生时，都会调用此函数.对于每个uart实例会调用对�
+  83:bsp/usart/bsp_usart.c ****  *        例如:视觉协议解析/遥控器解析/裁判系统解析
+  84:bsp/usart/bsp_usart.c ****  *
+  85:bsp/usart/bsp_usart.c ****  * @note  通过__HAL_DMA_DISABLE_IT(huart->hdmarx,DMA_IT_HT)关闭dma half transfer中断防止两
+  86:bsp/usart/bsp_usart.c ****  *        这是HAL库的一个设计失误,发生DMA传输完成/半完成以及串口IDLE中断�
+  87:bsp/usart/bsp_usart.c ****  *        我们只希望处理，因此直接关闭DMA半传输中断第一种和第三种情况
+  88:bsp/usart/bsp_usart.c ****  *
+  89:bsp/usart/bsp_usart.c ****  * @param huart 发生中断的串口
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s 			page 9
+
+
+  90:bsp/usart/bsp_usart.c ****  * @param Size 此次接收到的总数居量,暂时没用
+  91:bsp/usart/bsp_usart.c ****  */
+  92:bsp/usart/bsp_usart.c **** void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
+  93:bsp/usart/bsp_usart.c **** {
+ 350              		.loc 1 93 1 is_stmt 1 view -0
+ 351              		.cfi_startproc
+ 352              		@ args = 0, pretend = 0, frame = 0
+ 353              		@ frame_needed = 0, uses_anonymous_args = 0
+ 354              		.loc 1 93 1 is_stmt 0 view .LVU77
+ 355 0000 38B5     		push	{r3, r4, r5, lr}
+ 356              	.LCFI5:
+ 357              		.cfi_def_cfa_offset 16
+ 358              		.cfi_offset 3, -16
+ 359              		.cfi_offset 4, -12
+ 360              		.cfi_offset 5, -8
+ 361              		.cfi_offset 14, -4
+ 362 0002 0C46     		mov	r4, r1
+  94:bsp/usart/bsp_usart.c ****     for (uint8_t i = 0; i < idx; ++i)
+ 363              		.loc 1 94 5 is_stmt 1 view .LVU78
+ 364              	.LBB3:
+ 365              		.loc 1 94 10 view .LVU79
+ 366              	.LVL32:
+ 367              		.loc 1 94 18 is_stmt 0 view .LVU80
+ 368 0004 0023     		movs	r3, #0
+ 369              		.loc 1 94 5 view .LVU81
+ 370 0006 01E0     		b	.L23
+ 371              	.LVL33:
+ 372              	.L24:
+ 373              		.loc 1 94 34 is_stmt 1 discriminator 2 view .LVU82
+ 374 0008 0133     		adds	r3, r3, #1
+ 375              	.LVL34:
+ 376              		.loc 1 94 34 is_stmt 0 discriminator 2 view .LVU83
+ 377 000a DBB2     		uxtb	r3, r3
+ 378              	.LVL35:
+ 379              	.L23:
+ 380              		.loc 1 94 25 is_stmt 1 discriminator 1 view .LVU84
+ 381              		.loc 1 94 27 is_stmt 0 discriminator 1 view .LVU85
+ 382 000c 154A     		ldr	r2, .L29
+ 383 000e 92F800C0 		ldrb	ip, [r2]	@ zero_extendqisi2
+ 384              		.loc 1 94 5 discriminator 1 view .LVU86
+ 385 0012 9C45     		cmp	ip, r3
+ 386 0014 25D9     		bls	.L22
+  95:bsp/usart/bsp_usart.c ****     { // find the instance which is being handled
+  96:bsp/usart/bsp_usart.c ****         if (huart == usart_instance[i]->usart_handle)
+ 387              		.loc 1 96 9 is_stmt 1 view .LVU87
+ 388              		.loc 1 96 36 is_stmt 0 view .LVU88
+ 389 0016 1D46     		mov	r5, r3
+ 390 0018 134A     		ldr	r2, .L29+4
+ 391 001a 52F82320 		ldr	r2, [r2, r3, lsl #2]
+ 392              		.loc 1 96 12 view .LVU89
+ 393 001e D2F80411 		ldr	r1, [r2, #260]
+ 394 0022 8142     		cmp	r1, r0
+ 395 0024 F0D1     		bne	.L24
+  97:bsp/usart/bsp_usart.c ****         { // call the callback function if it is not NULL
+  98:bsp/usart/bsp_usart.c ****             if (usart_instance[i]->module_callback != NULL)
+ 396              		.loc 1 98 13 is_stmt 1 view .LVU90
+ 397              		.loc 1 98 34 is_stmt 0 view .LVU91
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s 			page 10
+
+
+ 398 0026 D2F80831 		ldr	r3, [r2, #264]
+ 399              	.LVL36:
+ 400              		.loc 1 98 16 view .LVU92
+ 401 002a 3BB1     		cbz	r3, .L25
+  99:bsp/usart/bsp_usart.c ****             {
+ 100:bsp/usart/bsp_usart.c ****                 usart_instance[i]->module_callback();
+ 402              		.loc 1 100 17 is_stmt 1 view .LVU93
+ 403 002c 9847     		blx	r3
+ 404              	.LVL37:
+ 101:bsp/usart/bsp_usart.c ****                 memset(usart_instance[i]->recv_buff, 0, Size); // 接收结束后清空buffer,对�
+ 405              		.loc 1 101 17 view .LVU94
+ 406 002e 2246     		mov	r2, r4
+ 407 0030 0021     		movs	r1, #0
+ 408 0032 0D4B     		ldr	r3, .L29+4
+ 409 0034 53F82500 		ldr	r0, [r3, r5, lsl #2]
+ 410 0038 FFF7FEFF 		bl	memset
+ 411              	.LVL38:
+ 412              	.L25:
+ 102:bsp/usart/bsp_usart.c ****             }
+ 103:bsp/usart/bsp_usart.c ****             HAL_UARTEx_ReceiveToIdle_DMA(usart_instance[i]->usart_handle, usart_instance[i]->recv_b
+ 413              		.loc 1 103 13 view .LVU95
+ 414              		.loc 1 103 56 is_stmt 0 view .LVU96
+ 415 003c 0A4C     		ldr	r4, .L29+4
+ 416 003e 54F82510 		ldr	r1, [r4, r5, lsl #2]
+ 417              		.loc 1 103 13 view .LVU97
+ 418 0042 91F80021 		ldrb	r2, [r1, #256]	@ zero_extendqisi2
+ 419 0046 D1F80401 		ldr	r0, [r1, #260]
+ 420 004a FFF7FEFF 		bl	HAL_UARTEx_ReceiveToIdle_DMA
+ 421              	.LVL39:
+ 104:bsp/usart/bsp_usart.c ****             __HAL_DMA_DISABLE_IT(usart_instance[i]->usart_handle->hdmarx, DMA_IT_HT);
+ 422              		.loc 1 104 13 is_stmt 1 view .LVU98
+ 423 004e 54F82530 		ldr	r3, [r4, r5, lsl #2]
+ 424 0052 D3F80431 		ldr	r3, [r3, #260]
+ 425 0056 9B6B     		ldr	r3, [r3, #56]
+ 426 0058 1A68     		ldr	r2, [r3]
+ 427 005a 1368     		ldr	r3, [r2]
+ 428 005c 23F00803 		bic	r3, r3, #8
+ 429 0060 1360     		str	r3, [r2]
+ 105:bsp/usart/bsp_usart.c ****             return; // break the loop
+ 430              		.loc 1 105 13 view .LVU99
+ 431              	.L22:
+ 432              		.loc 1 105 13 is_stmt 0 view .LVU100
+ 433              	.LBE3:
+ 106:bsp/usart/bsp_usart.c ****         }
+ 107:bsp/usart/bsp_usart.c ****     }
+ 108:bsp/usart/bsp_usart.c **** }
+ 434              		.loc 1 108 1 view .LVU101
+ 435 0062 38BD     		pop	{r3, r4, r5, pc}
+ 436              	.L30:
+ 437              		.align	2
+ 438              	.L29:
+ 439 0064 00000000 		.word	.LANCHOR0
+ 440 0068 00000000 		.word	.LANCHOR1
+ 441              		.cfi_endproc
+ 442              	.LFE247:
+ 444              		.section	.rodata.HAL_UART_ErrorCallback.str1.4,"aMS",%progbits,1
+ 445              		.align	2
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s 			page 11
+
+
+ 446              	.LC5:
+ 447 0000 573A00   		.ascii	"W:\000"
+ 448 0003 00       		.align	2
+ 449              	.LC6:
+ 450 0004 1B5B313B 		.ascii	"\033[1;33m\000"
+ 450      33336D00 
+ 451              		.align	2
+ 452              	.LC7:
+ 453 000c 20202573 		.ascii	"  %s%s[bsp_usart] USART error callback triggered, i"
+ 453      25735B62 
+ 453      73705F75 
+ 453      73617274 
+ 453      5D205553 
+ 454 003f 6E737461 		.ascii	"nstance idx [%d]\015\012%s\000"
+ 454      6E636520 
+ 454      69647820 
+ 454      5B25645D 
+ 454      0D0A2573 
+ 455              		.section	.text.HAL_UART_ErrorCallback,"ax",%progbits
+ 456              		.align	1
+ 457              		.global	HAL_UART_ErrorCallback
+ 458              		.syntax unified
+ 459              		.thumb
+ 460              		.thumb_func
+ 462              	HAL_UART_ErrorCallback:
+ 463              	.LVL40:
+ 464              	.LFB248:
+ 109:bsp/usart/bsp_usart.c **** 
+ 110:bsp/usart/bsp_usart.c **** /**
+ 111:bsp/usart/bsp_usart.c ****  * @brief 当串口发送/接收出现错误时,会调用此函数,此时这个函数要做的就�
+ 112:bsp/usart/bsp_usart.c ****  *
+ 113:bsp/usart/bsp_usart.c ****  * @note  最常见的错误:奇偶校验/溢出/帧错误
+ 114:bsp/usart/bsp_usart.c ****  *
+ 115:bsp/usart/bsp_usart.c ****  * @param huart 发生错误的串口
+ 116:bsp/usart/bsp_usart.c ****  */
+ 117:bsp/usart/bsp_usart.c **** void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
+ 118:bsp/usart/bsp_usart.c **** {
+ 465              		.loc 1 118 1 is_stmt 1 view -0
+ 466              		.cfi_startproc
+ 467              		@ args = 0, pretend = 0, frame = 0
+ 468              		@ frame_needed = 0, uses_anonymous_args = 0
+ 469              		.loc 1 118 1 is_stmt 0 view .LVU103
+ 470 0000 8446     		mov	ip, r0
+ 119:bsp/usart/bsp_usart.c ****     for (uint8_t i = 0; i < idx; ++i)
+ 471              		.loc 1 119 5 is_stmt 1 view .LVU104
+ 472              	.LBB4:
+ 473              		.loc 1 119 10 view .LVU105
+ 474              	.LVL41:
+ 475              		.loc 1 119 18 is_stmt 0 view .LVU106
+ 476 0002 0023     		movs	r3, #0
+ 477              	.LVL42:
+ 478              		.loc 1 119 25 is_stmt 1 view .LVU107
+ 479              		.loc 1 119 27 is_stmt 0 view .LVU108
+ 480 0004 174A     		ldr	r2, .L42
+ 481 0006 1278     		ldrb	r2, [r2]	@ zero_extendqisi2
+ 482              		.loc 1 119 5 view .LVU109
+ 483 0008 9A42     		cmp	r2, r3
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s 			page 12
+
+
+ 484 000a 2AD9     		bls	.L40
+ 485              	.LBE4:
+ 118:bsp/usart/bsp_usart.c ****     for (uint8_t i = 0; i < idx; ++i)
+ 486              		.loc 1 118 1 view .LVU110
+ 487 000c 10B5     		push	{r4, lr}
+ 488              	.LCFI6:
+ 489              		.cfi_def_cfa_offset 8
+ 490              		.cfi_offset 4, -8
+ 491              		.cfi_offset 14, -4
+ 492 000e 82B0     		sub	sp, sp, #8
+ 493              	.LCFI7:
+ 494              		.cfi_def_cfa_offset 16
+ 495              	.LVL43:
+ 496              	.L35:
+ 497              	.LBB5:
+ 120:bsp/usart/bsp_usart.c ****     {
+ 121:bsp/usart/bsp_usart.c ****         if (huart == usart_instance[i]->usart_handle)
+ 498              		.loc 1 121 9 is_stmt 1 view .LVU111
+ 499              		.loc 1 121 36 is_stmt 0 view .LVU112
+ 500 0010 1C46     		mov	r4, r3
+ 501 0012 154A     		ldr	r2, .L42+4
+ 502 0014 52F82310 		ldr	r1, [r2, r3, lsl #2]
+ 503              		.loc 1 121 39 view .LVU113
+ 504 0018 D1F80401 		ldr	r0, [r1, #260]
+ 505              		.loc 1 121 12 view .LVU114
+ 506 001c 6045     		cmp	r0, ip
+ 507 001e 06D0     		beq	.L41
+ 119:bsp/usart/bsp_usart.c ****     {
+ 508              		.loc 1 119 34 is_stmt 1 discriminator 2 view .LVU115
+ 509 0020 0133     		adds	r3, r3, #1
+ 510              	.LVL44:
+ 119:bsp/usart/bsp_usart.c ****     {
+ 511              		.loc 1 119 34 is_stmt 0 discriminator 2 view .LVU116
+ 512 0022 DBB2     		uxtb	r3, r3
+ 513              	.LVL45:
+ 119:bsp/usart/bsp_usart.c ****     {
+ 514              		.loc 1 119 25 is_stmt 1 discriminator 2 view .LVU117
+ 119:bsp/usart/bsp_usart.c ****     {
+ 515              		.loc 1 119 27 is_stmt 0 discriminator 2 view .LVU118
+ 516 0024 0F4A     		ldr	r2, .L42
+ 517 0026 1278     		ldrb	r2, [r2]	@ zero_extendqisi2
+ 119:bsp/usart/bsp_usart.c ****     {
+ 518              		.loc 1 119 5 discriminator 2 view .LVU119
+ 519 0028 9A42     		cmp	r2, r3
+ 520 002a F1D8     		bhi	.L35
+ 521 002c 17E0     		b	.L31
+ 522              	.L41:
+ 122:bsp/usart/bsp_usart.c ****         {
+ 123:bsp/usart/bsp_usart.c ****             HAL_UARTEx_ReceiveToIdle_DMA(usart_instance[i]->usart_handle, usart_instance[i]->recv_b
+ 523              		.loc 1 123 13 is_stmt 1 view .LVU120
+ 524 002e 91F80021 		ldrb	r2, [r1, #256]	@ zero_extendqisi2
+ 525 0032 FFF7FEFF 		bl	HAL_UARTEx_ReceiveToIdle_DMA
+ 526              	.LVL46:
+ 124:bsp/usart/bsp_usart.c ****             __HAL_DMA_DISABLE_IT(usart_instance[i]->usart_handle->hdmarx, DMA_IT_HT);
+ 527              		.loc 1 124 13 view .LVU121
+ 528 0036 0C4B     		ldr	r3, .L42+4
+ 529 0038 53F82430 		ldr	r3, [r3, r4, lsl #2]
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s 			page 13
+
+
+ 530 003c D3F80431 		ldr	r3, [r3, #260]
+ 531 0040 9B6B     		ldr	r3, [r3, #56]
+ 532 0042 1A68     		ldr	r2, [r3]
+ 533 0044 1368     		ldr	r3, [r2]
+ 534 0046 23F00803 		bic	r3, r3, #8
+ 535 004a 1360     		str	r3, [r2]
+ 125:bsp/usart/bsp_usart.c ****             LOGWARNING("[bsp_usart] USART error callback triggered, instance idx [%d]", i);
+ 536              		.loc 1 125 13 view .LVU122
+ 537 004c 074B     		ldr	r3, .L42+8
+ 538 004e 0193     		str	r3, [sp, #4]
+ 539 0050 0094     		str	r4, [sp]
+ 540 0052 074B     		ldr	r3, .L42+12
+ 541 0054 074A     		ldr	r2, .L42+16
+ 542 0056 0849     		ldr	r1, .L42+20
+ 543 0058 0020     		movs	r0, #0
+ 544 005a FFF7FEFF 		bl	SEGGER_RTT_printf
+ 545              	.LVL47:
+ 126:bsp/usart/bsp_usart.c ****             return;
+ 546              		.loc 1 126 13 view .LVU123
+ 547              	.L31:
+ 548              		.loc 1 126 13 is_stmt 0 view .LVU124
+ 549              	.LBE5:
+ 127:bsp/usart/bsp_usart.c ****         }
+ 128:bsp/usart/bsp_usart.c ****     }
+ 129:bsp/usart/bsp_usart.c **** }...
+ 550              		.loc 1 129 1 view .LVU125
+ 551 005e 02B0     		add	sp, sp, #8
+ 552              	.LCFI8:
+ 553              		.cfi_def_cfa_offset 8
+ 554              		@ sp needed
+ 555 0060 10BD     		pop	{r4, pc}
+ 556              	.LVL48:
+ 557              	.L40:
+ 558              	.LCFI9:
+ 559              		.cfi_def_cfa_offset 0
+ 560              		.cfi_restore 4
+ 561              		.cfi_restore 14
+ 562              		.loc 1 129 1 view .LVU126
+ 563 0062 7047     		bx	lr
+ 564              	.L43:
+ 565              		.align	2
+ 566              	.L42:
+ 567 0064 00000000 		.word	.LANCHOR0
+ 568 0068 00000000 		.word	.LANCHOR1
+ 569 006c 44000000 		.word	.LC3
+ 570 0070 00000000 		.word	.LC5
+ 571 0074 04000000 		.word	.LC6
+ 572 0078 0C000000 		.word	.LC7
+ 573              		.cfi_endproc
+ 574              	.LFE248:
+ 576              		.section	.bss.idx,"aw",%nobits
+ 577              		.set	.LANCHOR0,. + 0
+ 580              	idx:
+ 581 0000 00       		.space	1
+ 582              		.section	.bss.usart_instance,"aw",%nobits
+ 583              		.align	2
+ 584              		.set	.LANCHOR1,. + 0
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s 			page 14
+
+
+ 587              	usart_instance:
+ 588 0000 00000000 		.space	12
+ 588      00000000 
+ 588      00000000 
+ 589              		.text
+ 590              	.Letext0:
+ 591              		.file 2 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+ 592              		.file 3 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+ 593              		.file 4 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h"
+ 594              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 595              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+ 596              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h"
+ 597              		.file 8 "bsp/usart/bsp_usart.h"
+ 598              		.file 9 "Middlewares/Third_Party/SEGGER/RTT/SEGGER_RTT.h"
+ 599              		.file 10 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-n
+ 600              		.file 11 "<built-in>"
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s 			page 15
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 bsp_usart.c
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:20     .text.USARTServiceInit:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:26     .text.USARTServiceInit:00000000 USARTServiceInit
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:63     .rodata.USARTRegister.str1.4:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:81     .text.USARTRegister:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:87     .text.USARTRegister:00000000 USARTRegister
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:232    .text.USARTRegister:0000008c $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:243    .text.USARTSend:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:249    .text.USARTSend:00000000 USARTSend
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:312    .text.USARTIsReady:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:318    .text.USARTIsReady:00000000 USARTIsReady
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:341    .text.HAL_UARTEx_RxEventCallback:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:347    .text.HAL_UARTEx_RxEventCallback:00000000 HAL_UARTEx_RxEventCallback
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:439    .text.HAL_UARTEx_RxEventCallback:00000064 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:445    .rodata.HAL_UART_ErrorCallback.str1.4:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:456    .text.HAL_UART_ErrorCallback:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:462    .text.HAL_UART_ErrorCallback:00000000 HAL_UART_ErrorCallback
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:567    .text.HAL_UART_ErrorCallback:00000064 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:580    .bss.idx:00000000 idx
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:581    .bss.idx:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:583    .bss.usart_instance:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccmznTMn.s:587    .bss.usart_instance:00000000 usart_instance
+
+UNDEFINED SYMBOLS
+HAL_UARTEx_ReceiveToIdle_DMA
+SEGGER_RTT_printf
+malloc
+memset
+HAL_UART_Transmit
+HAL_UART_Transmit_IT
+HAL_UART_Transmit_DMA

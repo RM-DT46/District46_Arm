@@ -1,0 +1,228 @@
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"robot_cmd.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.section	.text.RobotCMDInit,"ax",%progbits
+  20              		.align	1
+  21              		.global	RobotCMDInit
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	RobotCMDInit:
+  27              	.LFB276:
+  28              		.file 1 "application/cmd/robot_cmd.c"
+   1:application/cmd/robot_cmd.c **** // app
+   2:application/cmd/robot_cmd.c **** #include "robot_cmd.h"
+   3:application/cmd/robot_cmd.c **** #include "cmsis_os.h"
+   4:application/cmd/robot_cmd.c **** 
+   5:application/cmd/robot_cmd.c **** // module
+   6:application/cmd/robot_cmd.c **** #include "general_def.h"
+   7:application/cmd/robot_cmd.c **** 
+   8:application/cmd/robot_cmd.c **** // bsp
+   9:application/cmd/robot_cmd.c **** #include "bsp_dwt.h"
+  10:application/cmd/robot_cmd.c **** 
+  11:application/cmd/robot_cmd.c **** #include "refereecomm.h"
+  12:application/cmd/robot_cmd.c **** #include "boardcomm.h"
+  13:application/cmd/robot_cmd.c **** #include "ins_task.h"
+  14:application/cmd/robot_cmd.c **** /* cmd应用包含的模块实例指针和交互信息存储*/
+  15:application/cmd/robot_cmd.c **** /************************************** HuartUsed **************************************/
+  16:application/cmd/robot_cmd.c **** static CustomControl_s *custom_recv_data;         //小电脑接收数据,初始化时返回
+  17:application/cmd/robot_cmd.c **** static attitude_t *IMU_data; // 云台IMU数据
+  18:application/cmd/robot_cmd.c **** 
+  19:application/cmd/robot_cmd.c **** 
+  20:application/cmd/robot_cmd.c **** /********************************************************************************************
+  21:application/cmd/robot_cmd.c **** ***************************************      Init     ***************************************
+  22:application/cmd/robot_cmd.c **** *********************************************************************************************/
+  23:application/cmd/robot_cmd.c **** void RobotCMDInit()
+  24:application/cmd/robot_cmd.c **** {
+  29              		.loc 1 24 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33 0000 08B5     		push	{r3, lr}
+  34              	.LCFI0:
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s 			page 2
+
+
+  35              		.cfi_def_cfa_offset 8
+  36              		.cfi_offset 3, -8
+  37              		.cfi_offset 14, -4
+  25:application/cmd/robot_cmd.c ****     IMU_data = INS_Init(); 
+  38              		.loc 1 25 5 view .LVU1
+  39              		.loc 1 25 16 is_stmt 0 view .LVU2
+  40 0002 FFF7FEFF 		bl	INS_Init
+  41              	.LVL0:
+  42              		.loc 1 25 14 view .LVU3
+  43 0006 054B     		ldr	r3, .L3
+  44 0008 1860     		str	r0, [r3]
+  26:application/cmd/robot_cmd.c ****     custom_recv_data=BoardCommInit(&huart1);
+  45              		.loc 1 26 5 is_stmt 1 view .LVU4
+  46              		.loc 1 26 22 is_stmt 0 view .LVU5
+  47 000a 0548     		ldr	r0, .L3+4
+  48 000c FFF7FEFF 		bl	BoardCommInit
+  49              	.LVL1:
+  50              		.loc 1 26 21 view .LVU6
+  51 0010 044B     		ldr	r3, .L3+8
+  52 0012 1860     		str	r0, [r3]
+  27:application/cmd/robot_cmd.c ****     RefereeInit(&huart6);
+  53              		.loc 1 27 5 is_stmt 1 view .LVU7
+  54 0014 0448     		ldr	r0, .L3+12
+  55 0016 FFF7FEFF 		bl	RefereeInit
+  56              	.LVL2:
+  28:application/cmd/robot_cmd.c **** }
+  57              		.loc 1 28 1 is_stmt 0 view .LVU8
+  58 001a 08BD     		pop	{r3, pc}
+  59              	.L4:
+  60              		.align	2
+  61              	.L3:
+  62 001c 00000000 		.word	.LANCHOR0
+  63 0020 00000000 		.word	huart1
+  64 0024 00000000 		.word	.LANCHOR1
+  65 0028 00000000 		.word	huart6
+  66              		.cfi_endproc
+  67              	.LFE276:
+  69              		.section	.text.RobotCMDTask,"ax",%progbits
+  70              		.align	1
+  71              		.global	RobotCMDTask
+  72              		.syntax unified
+  73              		.thumb
+  74              		.thumb_func
+  76              	RobotCMDTask:
+  77              	.LFB277:
+  29:application/cmd/robot_cmd.c **** 
+  30:application/cmd/robot_cmd.c **** 
+  31:application/cmd/robot_cmd.c **** 
+  32:application/cmd/robot_cmd.c **** /*********************************************************************************************
+  33:application/cmd/robot_cmd.c **** ***************************************      TASK      ***************************************
+  34:application/cmd/robot_cmd.c **** **********************************************************************************************/
+  35:application/cmd/robot_cmd.c **** void RobotCMDTask()
+  36:application/cmd/robot_cmd.c **** {
+  78              		.loc 1 36 1 is_stmt 1 view -0
+  79              		.cfi_startproc
+  80              		@ args = 0, pretend = 0, frame = 0
+  81              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s 			page 3
+
+
+  82 0000 08B5     		push	{r3, lr}
+  83              	.LCFI1:
+  84              		.cfi_def_cfa_offset 8
+  85              		.cfi_offset 3, -8
+  86              		.cfi_offset 14, -4
+  37:application/cmd/robot_cmd.c ****     static TickType_t xLastWakeTime;
+  87              		.loc 1 37 5 view .LVU10
+  38:application/cmd/robot_cmd.c ****     SetSendData(IMU_data->Yaw, IMU_data->Pitch, IMU_data->Roll, custom_recv_data->x, custom_recv_da
+  88              		.loc 1 38 5 view .LVU11
+  89              		.loc 1 38 25 is_stmt 0 view .LVU12
+  90 0002 0C4B     		ldr	r3, .L7
+  91 0004 1B68     		ldr	r3, [r3]
+  92              		.loc 1 38 81 view .LVU13
+  93 0006 0C4A     		ldr	r2, .L7+4
+  94 0008 1268     		ldr	r2, [r2]
+  95              		.loc 1 38 5 view .LVU14
+  96 000a D2ED052A 		vldr.32	s5, [r2, #20]
+  97 000e 92ED042A 		vldr.32	s4, [r2, #16]
+  98 0012 D2ED031A 		vldr.32	s3, [r2, #12]
+  99 0016 93ED061A 		vldr.32	s2, [r3, #24]
+ 100 001a D3ED070A 		vldr.32	s1, [r3, #28]
+ 101 001e 93ED080A 		vldr.32	s0, [r3, #32]
+ 102 0022 FFF7FEFF 		bl	SetSendData
+ 103              	.LVL3:
+  39:application/cmd/robot_cmd.c **** 
+  40:application/cmd/robot_cmd.c ****     RefereeSend();
+ 104              		.loc 1 40 5 is_stmt 1 view .LVU15
+ 105 0026 FFF7FEFF 		bl	RefereeSend
+ 106              	.LVL4:
+  41:application/cmd/robot_cmd.c ****     vTaskDelayUntil(&xLastWakeTime, 40);
+ 107              		.loc 1 41 5 view .LVU16
+ 108 002a 2821     		movs	r1, #40
+ 109 002c 0348     		ldr	r0, .L7+8
+ 110 002e FFF7FEFF 		bl	vTaskDelayUntil
+ 111              	.LVL5:
+  42:application/cmd/robot_cmd.c **** }
+ 112              		.loc 1 42 1 is_stmt 0 view .LVU17
+ 113 0032 08BD     		pop	{r3, pc}
+ 114              	.L8:
+ 115              		.align	2
+ 116              	.L7:
+ 117 0034 00000000 		.word	.LANCHOR0
+ 118 0038 00000000 		.word	.LANCHOR1
+ 119 003c 00000000 		.word	.LANCHOR2
+ 120              		.cfi_endproc
+ 121              	.LFE277:
+ 123              		.section	.bss.IMU_data,"aw",%nobits
+ 124              		.align	2
+ 125              		.set	.LANCHOR0,. + 0
+ 128              	IMU_data:
+ 129 0000 00000000 		.space	4
+ 130              		.section	.bss.custom_recv_data,"aw",%nobits
+ 131              		.align	2
+ 132              		.set	.LANCHOR1,. + 0
+ 135              	custom_recv_data:
+ 136 0000 00000000 		.space	4
+ 137              		.section	.bss.xLastWakeTime.0,"aw",%nobits
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s 			page 4
+
+
+ 138              		.align	2
+ 139              		.set	.LANCHOR2,. + 0
+ 142              	xLastWakeTime.0:
+ 143 0000 00000000 		.space	4
+ 144              		.text
+ 145              	.Letext0:
+ 146              		.file 2 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+ 147              		.file 3 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+ 148              		.file 4 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h"
+ 149              		.file 5 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h"
+ 150              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 151              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+ 152              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h"
+ 153              		.file 9 "Inc/usart.h"
+ 154              		.file 10 "modules/comm/boardcomm/boardcomm.h"
+ 155              		.file 11 "modules/imu/ins_task.h"
+ 156              		.file 12 "modules/comm/refereecomm/refereecomm.h"
+ 157              		.file 13 "Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 robot_cmd.c
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s:20     .text.RobotCMDInit:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s:26     .text.RobotCMDInit:00000000 RobotCMDInit
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s:62     .text.RobotCMDInit:0000001c $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s:70     .text.RobotCMDTask:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s:76     .text.RobotCMDTask:00000000 RobotCMDTask
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s:117    .text.RobotCMDTask:00000034 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s:124    .bss.IMU_data:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s:128    .bss.IMU_data:00000000 IMU_data
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s:131    .bss.custom_recv_data:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s:135    .bss.custom_recv_data:00000000 custom_recv_data
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s:138    .bss.xLastWakeTime.0:00000000 $d
+C:\Users\ADMINI~1\AppData\Local\Temp\ccHFbfwy.s:142    .bss.xLastWakeTime.0:00000000 xLastWakeTime.0
+
+UNDEFINED SYMBOLS
+INS_Init
+BoardCommInit
+RefereeInit
+huart1
+huart6
+SetSendData
+RefereeSend
+vTaskDelayUntil

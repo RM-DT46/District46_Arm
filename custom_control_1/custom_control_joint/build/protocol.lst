@@ -1,0 +1,163 @@
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccp52hDo.s 			page 1
+
+
+   1              		.cpu cortex-m0plus
+   2              		.arch armv6s-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.file	"protocol.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.global	__aeabi_f2uiz
+  18              		.section	.text.get_protocol_send_Board_data,"ax",%progbits
+  19              		.align	1
+  20              		.global	get_protocol_send_Board_data
+  21              		.syntax unified
+  22              		.code	16
+  23              		.thumb_func
+  25              	get_protocol_send_Board_data:
+  26              	.LVL0:
+  27              	.LFB294:
+  28              		.file 1 "modules/board/protocol.c"
+   1:modules/board/protocol.c **** #include "protocol.h"
+   2:modules/board/protocol.c **** 
+   3:modules/board/protocol.c **** #include "memory.h"
+   4:modules/board/protocol.c **** 
+   5:modules/board/protocol.c **** static Board_Recv_s board_recv_data;
+   6:modules/board/protocol.c **** static Board_Send_s board_send_data;
+   7:modules/board/protocol.c **** /*检验数据帧头*/
+   8:modules/board/protocol.c **** static uint8_t protocol_header_Check(uint8_t *rx_buf)
+   9:modules/board/protocol.c **** {
+  10:modules/board/protocol.c ****     if (rx_buf[0] == PROTOCOL_CMD_ID)
+  11:modules/board/protocol.c ****     {
+  12:modules/board/protocol.c ****         return 1;
+  13:modules/board/protocol.c ****     }
+  14:modules/board/protocol.c ****     return 0;
+  15:modules/board/protocol.c **** }
+  16:modules/board/protocol.c **** 
+  17:modules/board/protocol.c **** /*
+  18:modules/board/protocol.c ****     此函数根据待发送的数据更新数据帧格式以及内容，实现数据的打包操�
+  19:modules/board/protocol.c ****     后续调用通信接口的发送函数发送tx_buf中的对应数据
+  20:modules/board/protocol.c **** */
+  21:modules/board/protocol.c **** void get_protocol_send_Board_data(
+  22:modules/board/protocol.c ****                             Board_Send_s *tx_data,          // 待发送的float数据
+  23:modules/board/protocol.c ****                             uint8_t *tx_buf         )     
+  24:modules/board/protocol.c **** {
+  29              		.loc 1 24 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		.loc 1 24 1 is_stmt 0 view .LVU1
+  34 0000 10B5     		push	{r4, lr}
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccp52hDo.s 			page 2
+
+
+  35              	.LCFI0:
+  36              		.cfi_def_cfa_offset 8
+  37              		.cfi_offset 4, -8
+  38              		.cfi_offset 14, -4
+  39 0002 0C00     		movs	r4, r1
+  25:modules/board/protocol.c ****     /*帧头部分*/
+  26:modules/board/protocol.c ****     tx_buf[0] = SEND_VISION_ID;
+  40              		.loc 1 26 5 is_stmt 1 view .LVU2
+  41              		.loc 1 26 15 is_stmt 0 view .LVU3
+  42 0004 A523     		movs	r3, #165
+  43 0006 0B70     		strb	r3, [r1]
+  27:modules/board/protocol.c ****     /*数据段*/
+  28:modules/board/protocol.c ****     tx_buf[1] =tx_data->joint5_angle;
+  44              		.loc 1 28 5 is_stmt 1 view .LVU4
+  45              		.loc 1 28 23 is_stmt 0 view .LVU5
+  46 0008 4178     		ldrb	r1, [r0, #1]
+  47              	.LVL1:
+  48              		.loc 1 28 23 view .LVU6
+  49 000a 8278     		ldrb	r2, [r0, #2]
+  50 000c 1202     		lsls	r2, r2, #8
+  51 000e 1143     		orrs	r1, r2
+  52 0010 C378     		ldrb	r3, [r0, #3]
+  53 0012 1B04     		lsls	r3, r3, #16
+  54 0014 0B43     		orrs	r3, r1
+  55 0016 0079     		ldrb	r0, [r0, #4]
+  56              	.LVL2:
+  57              		.loc 1 28 23 view .LVU7
+  58 0018 0006     		lsls	r0, r0, #24
+  59 001a 1843     		orrs	r0, r3
+  60              		.loc 1 28 15 view .LVU8
+  61 001c FFF7FEFF 		bl	__aeabi_f2uiz
+  62              	.LVL3:
+  63 0020 6070     		strb	r0, [r4, #1]
+  29:modules/board/protocol.c **** }
+  64              		.loc 1 29 1 view .LVU9
+  65              		@ sp needed
+  66              	.LVL4:
+  67              		.loc 1 29 1 view .LVU10
+  68 0022 10BD     		pop	{r4, pc}
+  69              		.cfi_endproc
+  70              	.LFE294:
+  72              		.section	.text.get_protocol_info_board,"ax",%progbits
+  73              		.align	1
+  74              		.global	get_protocol_info_board
+  75              		.syntax unified
+  76              		.code	16
+  77              		.thumb_func
+  79              	get_protocol_info_board:
+  80              	.LVL5:
+  81              	.LFB295:
+  30:modules/board/protocol.c **** 
+  31:modules/board/protocol.c **** /*
+  32:modules/board/protocol.c ****     此函数用于处理接收数据，
+  33:modules/board/protocol.c ****     返回数据内容的id
+  34:modules/board/protocol.c **** */
+  35:modules/board/protocol.c **** void get_protocol_info_board(uint8_t *rx_buf, 
+  36:modules/board/protocol.c ****                         Board_Recv_s *recv_data)
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccp52hDo.s 			page 3
+
+
+  37:modules/board/protocol.c **** {
+  82              		.loc 1 37 1 is_stmt 1 view -0
+  83              		.cfi_startproc
+  84              		@ args = 0, pretend = 0, frame = 0
+  85              		@ frame_needed = 0, uses_anonymous_args = 0
+  86              		@ link register save eliminated.
+  38:modules/board/protocol.c ****     if (protocol_header_Check(rx_buf)==1) 
+  87              		.loc 1 38 5 view .LVU12
+  39:modules/board/protocol.c ****     {
+  40:modules/board/protocol.c ****         //     将接收到的数据复制到Minipc_Recv_s结构体中
+  41:modules/board/protocol.c ****         //     recv_data->Vision.header = rx_buf[0];
+  42:modules/board/protocol.c ****         //     memcpy(&recv_data->Vision.yaw,  &rx_buf[1], sizeof(float));
+  43:modules/board/protocol.c ****         //     memcpy(&recv_data->Vision.pitch,&rx_buf[5], sizeof(float));
+  44:modules/board/protocol.c ****         //     memcpy(&recv_data->Vision.deep, &rx_buf[9], sizeof(float));
+  45:modules/board/protocol.c ****     }
+  88              		.loc 1 45 5 view .LVU13
+  46:modules/board/protocol.c **** }
+  89              		.loc 1 46 1 is_stmt 0 view .LVU14
+  90              		@ sp needed
+  91 0000 7047     		bx	lr
+  92              		.cfi_endproc
+  93              	.LFE295:
+  95              		.text
+  96              	.Letext0:
+  97              		.file 2 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+  98              		.file 3 "c:\\users\\administrator\\gcc-arm-none-eabi-10.3-2021.10-win32\\arm-gnu-toolchian\\arm-no
+  99              		.file 4 "modules/board/boardcomm.h"
+ 100              		.file 5 "Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_ll_dma.h"
+ARM GAS  C:\Users\ADMINI~1\AppData\Local\Temp\ccp52hDo.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 protocol.c
+C:\Users\ADMINI~1\AppData\Local\Temp\ccp52hDo.s:19     .text.get_protocol_send_Board_data:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccp52hDo.s:25     .text.get_protocol_send_Board_data:00000000 get_protocol_send_Board_data
+C:\Users\ADMINI~1\AppData\Local\Temp\ccp52hDo.s:73     .text.get_protocol_info_board:00000000 $t
+C:\Users\ADMINI~1\AppData\Local\Temp\ccp52hDo.s:79     .text.get_protocol_info_board:00000000 get_protocol_info_board
+
+UNDEFINED SYMBOLS
+__aeabi_f2uiz
